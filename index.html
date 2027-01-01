@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hanakoishi — Hồ sơ Nhân vật & Trạng thái Làng Ngọng</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #2b86d6;
+      --primary-dark: #164e87;
+      --accent: #ff5d9e;
+      --discord: #5865F2;
+      --fb: #1877F2;
+      --yt: #ef4444;
+      --bg: #eef6ff;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #cfe4ff;
+      --shadow: 0 12px 30px -8px rgba(22, 78, 135, 0.16);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Be Vietnam Pro', sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; overflow-x: hidden; }
+
+    nav {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      position: sticky; top: 0; z-index: 200;
+      border-bottom: 1px solid var(--border);
+      padding: 10px 22px;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 1.2rem; color: var(--primary-dark); text-decoration: none; }
+    .brand-grad {
+      background: linear-gradient(90deg, #1d64a6, #ff5d9e, #f59e0b, #1d64a6);
+      background-size: 300% auto;
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      animation: shineText 4s linear infinite;
+    }
+    .nav-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .btn {
+      position: relative; overflow: hidden;
+      border: none; border-radius: 10px; padding: 9px 15px;
+      font-weight: 700; font-size: 0.88rem; cursor: pointer;
+      transition: transform 0.22s cubic-bezier(.34,1.56,.64,1), box-shadow 0.22s ease;
+      display: inline-flex; align-items: center; gap: 6px;
+      text-decoration: none;
+    }
+    .btn:hover { transform: translateY(-2px) scale(1.02); box-shadow: 0 8px 18px -6px rgba(15,23,42,0.28); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-outline { background: #fff; border: 1.5px solid var(--primary); color: var(--primary-dark); }
+    .btn-admin { background: linear-gradient(135deg, #ff5d9e, #8b5cf6); color: #fff; }
+    .btn-success { background: #10b981; color: #fff; }
+    .btn-warning { background: #f59e0b; color: #fff; }
+    .btn-danger { background: var(--yt); color: #fff; }
+    .btn-discord { background: var(--discord); color: #fff; }
+    .btn-fb { background: var(--fb); color: #fff; }
+    .btn-ig { background: linear-gradient(45deg, #f58529, #dd2a7b, #8134af); color: #fff; }
+    .btn-nimo { background: #6b21a8; color: #fff; }
+    .btn-donate { background: linear-gradient(135deg, #f59e0b, #ef4444); color: #fff; }
+    .btn-sm { padding: 6px 11px; font-size: 0.8rem; }
+
+    .hero {
+      position: relative; width: 100%; height: 430px; overflow: hidden;
+      display: flex; align-items: flex-end; justify-content: center;
+      background: linear-gradient(135deg, #60a5fa, #f9a8d4);
+    }
+    .hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .hero-overlay {
+      position: relative; z-index: 2; width: 100%;
+      background: linear-gradient(to top, rgba(15, 23, 42, 0.88) 0%, rgba(15, 23, 42, 0.35) 65%, transparent 100%);
+      padding: 42px 24px 26px; color: #fff; text-align: center;
+    }
+    .hero-title { font-size: 2.35rem; font-weight: 900; user-select: none; cursor: pointer; display: inline-block; }
+    .hero-title .char {
+      display: inline-block;
+      background: linear-gradient(90deg, #ffffff, #fde047, #ff5d9e, #38bdf8, #a78bfa, #ffffff);
+      background-size: 320% auto;
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 3px 10px rgba(15, 23, 42, 0.75));
+      animation: rgbWave 4.5s linear infinite, charBob 2.6s ease-in-out infinite;
+      animation-delay: calc(var(--i) * -0.09s), calc(var(--i) * -0.12s);
+      transition: transform 0.25s cubic-bezier(.34,1.56,.64,1), filter 0.2s ease;
+    }
+    .hero-title .char:hover, .hero-title .char.pop {
+      transform: translateY(-16px) scale(1.36) rotate(-8deg);
+      filter: drop-shadow(0 0 14px #fde047) drop-shadow(0 0 26px #ff5d9e);
+    }
+    .hero-title .emoji-char { -webkit-text-fill-color: initial; background: none; }
+    .typewriter-wrap { font-size: 1.05rem; font-weight: 600; min-height: 28px; margin: 6px auto 14px; color: #fde68a; }
+    .cursor { display: inline-block; width: 2px; height: 1.05em; background: #fde68a; margin-left: 3px; animation: blink 0.8s infinite; vertical-align: -2px; }
+    .community-btns { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+
+    .spark { position: fixed; pointer-events: none; z-index: 9999; font-size: 1.15rem; animation: sparkFly 0.85s ease-out forwards; }
+
+    .ticker { background: #0f172a; color: #fff; padding: 9px 0; overflow: hidden; border-bottom: 3px solid var(--accent); font-size: 0.9rem; font-weight: 600; }
+    .ticker-track { display: inline-block; white-space: nowrap; animation: marquee 24s linear infinite; }
+    .ticker-track:hover { animation-play-state: paused; }
+
+    .container { max-width: 1180px; margin: 24px auto; padding: 0 16px; }
+    .grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 22px; align-items: start; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    @media (max-width: 900px) {
+      .grid, .grid-2 { grid-template-columns: 1fr; }
+      .hero { height: 320px; }
+      .hero-title { font-size: 1.65rem; }
+    }
+
+    .card {
+      background: var(--card); border-radius: 16px; padding: 20px;
+      border: 1px solid var(--border); box-shadow: var(--shadow); margin-bottom: 20px;
+    }
+    .card-header { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+    .card-title { font-size: 1.15rem; font-weight: 800; color: var(--primary-dark); }
+
+    /* Hồ sơ nhân vật */
+    .char-profile { display: grid; grid-template-columns: 130px 1fr; gap: 18px; align-items: center; }
+    @media (max-width: 600px) { .char-profile { grid-template-columns: 1fr; text-align: center; } }
+    .char-avatar {
+      width: 130px; height: 130px; border-radius: 22px; object-fit: cover;
+      border: 3px solid var(--accent); margin: 0 auto; background: #fce7f3;
+    }
+    .char-tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
+    .char-tag { background: #eff6ff; color: var(--primary-dark); border: 1px solid var(--border); padding: 4px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; }
+
+    /* Banner trạng thái hôm nay */
+    .today-card {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 55%, #3b0764 100%);
+      color: #fff; border-radius: 20px; padding: 22px; margin-bottom: 22px;
+      border: 2px solid #f472b6; box-shadow: 0 14px 36px -10px rgba(244, 114, 182, 0.35);
+    }
+    .today-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+    .live-badge { background: #ef4444; color: #fff; font-weight: 800; font-size: 0.84rem; padding: 6px 14px; border-radius: 999px; animation: pulseLive 1.8s infinite; }
+    .today-text { font-size: 1.08rem; font-weight: 700; color: #fde68a; margin-bottom: 12px; }
+    .hl-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    .hl-box { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.16); border-radius: 14px; padding: 13px; }
+    .hl-box h3 { font-size: 0.82rem; color: #f9a8d4; margin-bottom: 7px; text-transform: uppercase; }
+    .hl-links { display: flex; flex-wrap: wrap; gap: 6px; }
+    .mail-text { color: #fde68a; font-weight: 700; word-break: break-all; text-decoration: none; }
+
+    /* Trạng thái fan cập nhật */
+    .status-item {
+      background: #f8fbff; border: 1px solid var(--border); border-left: 4px solid var(--accent);
+      border-radius: 12px; padding: 12px 14px; margin-bottom: 10px;
+    }
+    .status-item.pending { border-left-color: #f59e0b; background: #fffbeb; }
+    .status-meta { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: 0.78rem; color: var(--muted); margin-bottom: 4px; }
+    .mood-pill { background: #fce7f3; color: #be185d; padding: 2px 8px; border-radius: 999px; font-weight: 800; font-size: 0.72rem; }
+
+    /* Trang Admin */
+    .admin-page { display: none; border: 2px solid #8b5cf6; background: linear-gradient(180deg, #faf5ff 0%, #ffffff 100%); }
+    .admin-page.active { display: block; }
+    .admin-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+    .admin-tab { padding: 9px 15px; border-radius: 10px; border: 1px solid #ddd6fe; background: #fff; color: #5b21b6; font-weight: 700; font-size: 0.86rem; cursor: pointer; }
+    .admin-tab.active { background: #7c3aed; color: #fff; border-color: #7c3aed; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid #e2e8f0; text-align: left; }
+    th { background: #f3e8ff; color: #4c1d95; font-weight: 800; }
+    .tag-admin { background: #ede9fe; color: #6d28d9; padding: 2px 8px; border-radius: 999px; font-weight: 800; font-size: 0.74rem; }
+    .tag-fan { background: #e0f2fe; color: #0369a1; padding: 2px 8px; border-radius: 999px; font-weight: 800; font-size: 0.74rem; }
+    .tag-ban { background: #fee2e2; color: #b91c1c; padding: 2px 8px; border-radius: 999px; font-weight: 800; font-size: 0.74rem; }
+
+    .video-wrapper { position: relative; width: 100%; padding-bottom: 56.25%; border-radius: 12px; overflow: hidden; background: #0f172a; margin-bottom: 10px; }
+    .video-wrapper iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: none; }
+
+    .form-group { margin-bottom: 11px; }
+    .form-group label { display: block; font-size: 0.84rem; font-weight: 700; margin-bottom: 4px; }
+    .form-control { width: 100%; padding: 9px 12px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 0.9rem; background: #fff; }
+    textarea.form-control { min-height: 76px; resize: vertical; }
+
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65); display: none; align-items: center; justify-content: center; z-index: 999; padding: 16px; }
+    .modal-backdrop.open { display: flex; }
+    .modal { background: #fff; border-radius: 16px; width: 100%; max-width: 420px; padding: 22px; position: relative; }
+    .modal-close { position: absolute; top: 12px; right: 14px; border: none; background: none; font-size: 1.4rem; cursor: pointer; }
+    .tabs { display: flex; gap: 8px; margin-bottom: 14px; }
+    .tab-btn { flex: 1; padding: 8px; border: none; border-radius: 10px; background: #f1f5f9; font-weight: 700; cursor: pointer; }
+    .tab-btn.active { background: var(--primary); color: #fff; }
+    .user-pill { background: #eff6ff; border: 1px solid var(--border); padding: 6px 12px; border-radius: 999px; font-size: 0.85rem; font-weight: 700; color: var(--primary-dark); }
+    .toast { position: fixed; bottom: 20px; right: 20px; background: #0f172a; color: #fff; padding: 11px 16px; border-radius: 10px; font-size: 0.88rem; z-index: 1500; display: none; }
+    .empty { text-align: center; color: var(--muted); padding: 18px 0; font-size: 0.9rem; }
+
+    @keyframes shineText { to { background-position: 300% center; } }
+    @keyframes rgbWave { 0% { background-position: 0% center; } 100% { background-position: 320% center; } }
+    @keyframes charBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+    @keyframes blink { 0%,49% { opacity: 1; } 50%,100% { opacity: 0; } }
+    @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+    @keyframes pulseLive { 0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); } 50% { box-shadow: 0 0 0 9px rgba(239, 68, 68, 0); } }
+    @keyframes sparkFly {
+      0% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+      100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(0.4) rotate(240deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="#" class="brand" onclick="setView('fan')">🐍 <span class="brand-grad">LÀNG NGỌNG</span></a>
+    <div class="nav-actions" id="navActions"></div>
+  </nav>
+
+  <div id="fanView">
+    <header class="hero">
+      <img id="heroCoverImg" src="cover.jpg" alt="Ảnh bìa Hanakoishi" onerror="this.style.opacity='0.2'">
+      <div class="hero-overlay">
+        <h1 class="hero-title" id="interactiveTitle">Chào mừng đến với Làng Ngọng 🌸</h1>
+        <div class="typewriter-wrap"><span id="typewriter"></span><span class="cursor"></span></div>
+        <div class="community-btns">
+          <a href="https://discord.gg/bAvcrjMbp" target="_blank" rel="noopener noreferrer" class="btn btn-discord">🎮 Discord</a>
+          <a href="https://www.facebook.com/groups/hanakoishi" target="_blank" rel="noopener noreferrer" class="btn btn-fb">👥 Group FB</a>
+          <a href="https://www.youtube.com/c/Hanakoishi" target="_blank" rel="noopener noreferrer" class="btn btn-danger">▶️ YouTube</a>
+        </div>
+      </div>
+    </header>
+
+    <div class="ticker">
+      <div class="ticker-track">
+        🐍 Hồ sơ nhân vật Hanakoishi — Làng Ngọng • 🔴 Lịch live: 16h00 - 20h00 mỗi ngày (trừ Thứ 2) • &nbsp;&nbsp;&nbsp;&nbsp;
+        🐍 Hồ sơ nhân vật Hanakoishi — Làng Ngọng • 🔴 Lịch live: 16h00 - 20h00 mỗi ngày (trừ Thứ 2) •
+      </div>
+    </div>
+
+    <main class="container">
+      <section class="today-card">
+        <div class="today-top">
+          <div style="font-size:1.25rem; font-weight:900; color:#fde68a;">📌 Hôm nay Hana có gì?</div>
+          <div class="live-badge">🔴 Live: 16h00 – 20h00 (trừ Thứ 2)</div>
+        </div>
+        <div class="today-text" id="todayHighlightText">Đang chuẩn bị lên sóng cùng Làng Ngọng!</div>
+        <div class="hl-grid">
+          <div class="hl-box">
+            <h3>💼 Liên hệ công việc</h3>
+            <a class="mail-text" href="mailto:hanakoishi1242@gmail.com">hanakoishi1242@gmail.com</a>
+          </div>
+          <div class="hl-box">
+            <h3>🌐 Mạng xã hội</h3>
+            <div class="hl-links">
+              <a class="btn btn-danger btn-sm" href="https://www.youtube.com/c/Hanakoishi" target="_blank" rel="noopener noreferrer">YouTube</a>
+              <a class="btn btn-nimo btn-sm" href="https://nimo.tv/hanakoishi" target="_blank" rel="noopener noreferrer">NimoTV</a>
+              <a class="btn btn-fb btn-sm" href="https://www.facebook.com/hanakoishi1242" target="_blank" rel="noopener noreferrer">FB cá nhân</a>
+              <a class="btn btn-fb btn-sm" href="https://www.facebook.com/Hanakoishi1242002" target="_blank" rel="noopener noreferrer">Fanpage</a>
+              <a class="btn btn-ig btn-sm" href="https://www.instagram.com/hanakoishi" target="_blank" rel="noopener noreferrer">Instagram</a>
+            </div>
+          </div>
+          <div class="hl-box">
+            <h3>💖 Donate</h3>
+            <div class="hl-links">
+              <a class="btn btn-donate btn-sm" href="https://playerduo.net/hanakoishi202" target="_blank" rel="noopener noreferrer">PlayerDuo</a>
+              <a class="btn btn-donate btn-sm" href="https://streamlabs.com/hanakoishi/tip" target="_blank" rel="noopener noreferrer">Streamlabs</a>
+              <a class="btn btn-donate btn-sm" href="https://wescan.vn/hanakoishi" target="_blank" rel="noopener noreferrer">Wescan</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="grid">
+        <section>
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">🪪 Giới thiệu nhân vật — Hanakoishi</div>
+            </div>
+            <div class="char-profile">
+              <img id="charAvatarImg" src="cover.jpg" alt="Avatar Hanakoishi" class="char-avatar" onerror="this.style.background='#fce7f3'">
+              <div>
+                <h2 style="font-size:1.3rem; color:var(--primary-dark);">Hanakoishi (Làng Ngọng)</h2>
+                <p id="charBio" style="font-size:0.93rem; color:#334155; margin-top:4px;">
+                  Nhân vật/streamer đồng hành cùng cộng đồng Làng Ngọng với phong cách vui nhộn, gần gũi và các buổi trò chuyện, chơi game hằng ngày.
+                </p>
+                <div class="char-tags">
+                  <span class="char-tag">🐍 Mascot Làng Ngọng</span>
+                  <span class="char-tag">🎮 Stream & Giao lưu</span>
+                  <span class="char-tag">⏰ 16h00 - 20h00</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">💬 Fan cập nhật trạng thái hôm nay của Hana</div>
+            </div>
+            <form id="statusForm">
+              <div class="grid-2">
+                <div class="form-group">
+                  <label>Nhãn trạng thái</label>
+                  <select class="form-control" id="statusMood">
+                    <option value="🔴 Đang live">🔴 Đang live</option>
+                    <option value="🎮 Đang chơi game">🎮 Đang chơi game</option>
+                    <option value="☕ Nghỉ giải lao">☕ Nghỉ giải lao</option>
+                    <option value="📅 Sắp lên sóng">📅 Sắp lên sóng</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>Tóm tắt ngắn</label>
+                  <input type="text" class="form-control" id="statusText" required placeholder="VD: Hana đang đọc bình luận Làng Ngọng...">
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary">📤 Gửi cập nhật (Chờ duyệt)</button>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">🗓️ Nhật ký trạng thái đã duyệt</div>
+            </div>
+            <div id="approvedStatuses"></div>
+          </div>
+        </section>
+
+        <aside>
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">🎬 Clip tiêu biểu của Hana</div>
+            </div>
+            <div class="video-wrapper">
+              <iframe
+                id="ytPlayer"
+                src="https://www.youtube-nocookie.com/embed/hlB2CPMy7XM?rel=0"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen>
+              </iframe>
+            </div>
+            <h4 id="ytTitle" style="font-size:0.95rem; color:var(--primary-dark); margin-bottom:10px;"></h4>
+            <a id="ytWatchLink" href="https://www.youtube.com/watch?v=hlB2CPMy7XM" target="_blank" rel="noopener noreferrer" class="btn btn-danger btn-sm" style="width:100%; justify-content:center;">
+              Xem trên YouTube
+            </a>
+          </div>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <main class="container">
+    <section class="card admin-page" id="adminPage">
+      <div class="card-header">
+        <div class="card-title">🛰️ TRANG QUẢN TRỊ ADMIN LÀNG NGỌNG</div>
+        <button class="btn btn-outline btn-sm" onclick="setView('fan')">← Quay về trang nhân vật</button>
+      </div>
+
+      <div class="admin-tabs">
+        <button class="admin-tab active" data-tab="mod" onclick="switchAdminTab('mod')">🛡️ Duyệt trạng thái (<span id="pendingCount">0</span>)</button>
+        <button class="admin-tab" data-tab="profile" onclick="switchAdminTab('profile')">🪪 Hồ sơ & Trạng thái hôm nay</button>
+        <button class="admin-tab" data-tab="members" onclick="switchAdminTab('members')">👥 Thành viên & Admin</button>
+        <button class="admin-tab" data-tab="media" onclick="switchAdminTab('media')">🎬 Video & Ảnh bìa</button>
+      </div>
+
+      <div id="adminTab-mod">
+        <div id="pendingStatuses"></div>
+      </div>
+
+      <div id="adminTab-profile" style="display:none;">
+        <form id="profileForm">
+          <div class="form-group">
+            <label>Dòng nổi bật "Hôm nay Hana có gì?"</label>
+            <input type="text" class="form-control" id="todayInput" required>
+          </div>
+          <div class="form-group">
+            <label>Giới thiệu nhân vật</label>
+            <textarea class="form-control" id="bioInput" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-admin">💾 Lưu hồ sơ & trạng thái</button>
+        </form>
+      </div>
+
+      <div id="adminTab-members" style="display:none;">
+        <form id="addMemberForm" class="card" style="background:#f8fafc; margin-bottom:16px;">
+          <h3 style="font-size:1rem; margin-bottom:10px; color:#4c1d95;">➕ Thêm thành viên / Admin</h3>
+          <div class="grid-2">
+            <div class="form-group"><label>Tên hiển thị</label><input type="text" class="form-control" id="newMemName" required></div>
+            <div class="form-group"><label>Tên đăng nhập</label><input type="text" class="form-control" id="newMemUser" required></div>
+            <div class="form-group"><label>Mật khẩu</label><input type="text" class="form-control" id="newMemPass" required></div>
+            <div class="form-group">
+              <label>Quyền</label>
+              <select class="form-control" id="newMemRole">
+                <option value="admin">Admin</option>
+                <option value="fan">Fan</option>
+              </select>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-success">➕ Tạo tài khoản</button>
+        </form>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Tên</th><th>Username</th><th>Quyền</th><th>Trạng thái</th><th>Tác vụ</th></tr></thead>
+            <tbody id="memberTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="adminTab-media" style="display:none;">
+        <div class="grid-2">
+          <form id="videoForm">
+            <div class="form-group"><label>Link YouTube</label><input type="url" class="form-control" id="videoUrl" required></div>
+            <div class="form-group"><label>Tiêu đề video</label><input type="text" class="form-control" id="videoTitle" required></div>
+            <button type="submit" class="btn btn-primary">🎬 Cập nhật Video</button>
+          </form>
+          <div>
+            <div class="form-group"><label>Tải ảnh bìa / avatar</label><input type="file" class="form-control" id="coverUpload" accept="image/*"></div>
+            <button type="button" class="btn btn-outline btn-sm" onclick="resetCover()">Khôi phục cover.jpg</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="authModal">
+    <div class="modal">
+      <button class="modal-close" onclick="closeAuth()">×</button>
+      <div class="tabs">
+        <button class="tab-btn active" id="tabLogin" onclick="switchAuthTab('login')">Đăng nhập</button>
+        <button class="tab-btn" id="tabRegister" onclick="switchAuthTab('register')">Đăng ký</button>
+      </div>
+      <form id="loginForm">
+        <div class="form-group"><label>Tên đăng nhập</label><input type="text" class="form-control" id="loginUser" required></div>
+        <div class="form-group"><label>Mật khẩu</label><input type="password" class="form-control" id="loginPass" required></div>
+        <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">Đăng nhập</button>
+      </form>
+      <form id="registerForm" style="display:none;">
+        <div class="form-group"><label>Tên hiển thị</label><input type="text" class="form-control" id="regName" required></div>
+        <div class="form-group"><label>Tên đăng nhập</label><input type="text" class="form-control" id="regUser" required></div>
+        <div class="form-group"><label>Mật khẩu</label><input type="password" class="form-control" id="regPass" required></div>
+        <button type="submit" class="btn btn-admin" style="width:100%; justify-content:center;">Tạo tài khoản Fan</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (function initInteractiveTitle() {
+      const el = document.getElementById('interactiveTitle');
+      if (!el) return;
+      let idx = 0;
+      el.innerHTML = [...el.textContent.trim()].map(ch => {
+        if (ch === ' ') return ' ';
+        const isEmoji = /[^\p{L}\p{N}]/u.test(ch);
+        return `<span class="char ${isEmoji ? 'emoji-char' : ''}" style="--i:${idx++}">${ch}</span>`;
+      }).join('');
+      el.querySelectorAll('.char').forEach(span => {
+        span.addEventListener('pointerenter', e => spawnSparks(e.clientX, e.clientY));
+        span.addEventListener('pointerdown', e => {
+          span.classList.add('pop');
+          spawnSparks(e.clientX, e.clientY);
+          setTimeout(() => span.classList.remove('pop'), 380);
+        });
+      });
+    })();
+
+    function spawnSparks(x, y) {
+      const icons = ['✨', '🌸', '💖', '⭐', '🐍'];
+      for (let i = 0; i < 6; i++) {
+        const s = document.createElement('span');
+        s.className = 'spark';
+        s.textContent = icons[Math.floor(Math.random() * icons.length)];
+        const angle = (Math.PI * 2 * i) / 6 + Math.random() * 0.4;
+        const dist = 36 + Math.random() * 44;
+        s.style.left = x + 'px'; s.style.top = y + 'px';
+        s.style.setProperty('--dx', Math.cos(angle) * dist + 'px');
+        s.style.setProperty('--dy', Math.sin(angle) * dist - 14 + 'px');
+        document.body.appendChild(s);
+        setTimeout(() => s.remove(), 860);
+      }
+    }
+    document.addEventListener('pointerdown', e => {
+      if (e.target.closest('.btn, .hero-title, .brand, .live-badge')) spawnSparks(e.clientX, e.clientY);
+    });
+
+    const defaultUsers = [{ username: 'admin', password: 'hanakoishi111@', name: 'Trạm Trưởng Admin', role: 'admin', banned: false }];
+    const defaultProfile = {
+      today: 'Hôm nay Hana có lịch giao lưu cùng Làng Ngọng lúc 16h00 – 20h00 (trừ Thứ 2).',
+      bio: 'Nhân vật/streamer đồng hành cùng cộng đồng Làng Ngọng với phong cách vui nhộn, gần gũi và các buổi trò chuyện, chơi game hằng ngày.'
+    };
+    const defaultStatuses = [
+      { id: 1, mood: '📅 Sắp lên sóng', text: 'Khởi động bảng trạng thái hôm nay của Hanakoishi!', author: 'Trạm Trưởng Admin', date: '01/01/2027', status: 'approved' }
+    ];
+    const defaultVideo = { embedId: 'hlB2CPMy7XM', title: 'Clip tiêu biểu của Hanakoishi' };
+
+    const getUsers = () => JSON.parse(localStorage.getItem('ln5_users')) || defaultUsers;
+    const saveUsers = v => localStorage.setItem('ln5_users', JSON.stringify(v));
+    const getProfile = () => JSON.parse(localStorage.getItem('ln5_profile')) || defaultProfile;
+    const saveProfile = v => localStorage.setItem('ln5_profile', JSON.stringify(v));
+    const getStatuses = () => JSON.parse(localStorage.getItem('ln5_statuses')) || defaultStatuses;
+    const saveStatuses = v => localStorage.setItem('ln5_statuses', JSON.stringify(v));
+    const getVideo = () => JSON.parse(localStorage.getItem('ln5_video')) || defaultVideo;
+    const saveVideo = v => localStorage.setItem('ln5_video', JSON.stringify(v));
+    const getUser = () => JSON.parse(localStorage.getItem('ln5_user'));
+    const setUser = v => v ? localStorage.setItem('ln5_user', JSON.stringify(v)) : localStorage.removeItem('ln5_user');
+    const getView = () => localStorage.getItem('ln5_view') || 'fan';
+
+    function toast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg; el.style.display = 'block';
+      clearTimeout(window._t); window._t = setTimeout(() => el.style.display = 'none', 2600);
+    }
+
+    const phrases = [
+      'Hồ sơ nhân vật Hanakoishi — Trạm Làng Ngọng 🐍',
+      'Lịch live: 16h00 - 20h00 mỗi ngày (trừ Thứ 2) 🔴'
+    ];
+    let pIdx = 0, cIdx = 0, deleting = false;
+    function typeLoop() {
+      const el = document.getElementById('typewriter');
+      if (!el) return;
+      const cur = phrases[pIdx];
+      el.textContent = deleting ? cur.slice(0, --cIdx) : cur.slice(0, ++cIdx);
+      if (!deleting && cIdx === cur.length) { deleting = true; setTimeout(typeLoop, 1800); return; }
+      if (deleting && cIdx === 0) { deleting = false; pIdx = (pIdx + 1) % phrases.length; }
+      setTimeout(typeLoop, deleting ? 35 : 65);
+    }
+    typeLoop();
+
+    function extractYT(url) {
+      const m = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+      return m ? m[1] : null;
+    }
+
+    function setView(view) {
+      const u = getUser();
+      if (view === 'admin' && (!u || u.role !== 'admin' || u.banned)) {
+        openAuth('login'); toast('Đăng nhập tài khoản Admin để vào trang quản trị.'); return;
+      }
+      localStorage.setItem('ln5_view', view);
+      renderAll();
+    }
+
+    function switchAdminTab(tab) {
+      document.querySelectorAll('.admin-tab').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+      ['mod', 'profile', 'members', 'media'].forEach(t => {
+        document.getElementById('adminTab-' + t).style.display = t === tab ? 'block' : 'none';
+      });
+    }
+
+    function renderAll() {
+      const u = getUser();
+      const isAdmin = !!(u && u.role === 'admin' && !u.banned);
+      const view = isAdmin && getView() === 'admin' ? 'admin' : 'fan';
+
+      document.getElementById('navActions').innerHTML = u
+        ? `<span class="user-pill">👋 ${u.name}${isAdmin ? ' • ADMIN' : ''}</span>
+           ${isAdmin ? `<button class="btn btn-admin btn-sm" onclick="setView('${view === 'admin' ? 'fan' : 'admin'}')">${view === 'admin' ? '🪪 Trang Nhân vật' : '🛰️ Trang Admin'}</button>` : ''}
+           <button class="btn btn-outline btn-sm" onclick="logout()">Đăng xuất</button>`
+        : `<button class="btn btn-admin btn-sm" onclick="openAuth('login')">🛰️ Trang Admin</button>
+           <button class="btn btn-outline btn-sm" onclick="openAuth('login')">Đăng nhập</button>
+           <button class="btn btn-primary btn-sm" onclick="openAuth('register')">Đăng ký</button>`;
+
+      document.getElementById('fanView').style.display = view === 'fan' ? 'block' : 'none';
+      document.getElementById('adminPage').classList.toggle('active', view === 'admin');
+
+      const profile = getProfile();
+      document.getElementById('todayHighlightText').textContent = profile.today;
+      document.getElementById('charBio').textContent = profile.bio;
+      document.getElementById('todayInput').value = profile.today;
+      document.getElementById('bioInput').value = profile.bio;
+
+      const savedCover = localStorage.getItem('ln5_cover') || 'cover.jpg';
+      ['heroCoverImg', 'charAvatarImg'].forEach(id => {
+        const img = document.getElementById(id);
+        img.style.opacity = '1';
+        img.src = savedCover;
+      });
+
+      const vid = getVideo();
+      const ytEl = document.getElementById('ytPlayer');
+      ytEl.referrerPolicy = 'strict-origin-when-cross-origin';
+      ytEl.src = `https://www.youtube-nocookie.com/embed/${vid.embedId}?rel=0`;
+      document.getElementById('ytTitle').textContent = vid.title;
+      document.getElementById('ytWatchLink').href = `https://www.youtube.com/watch?v=${vid.embedId}`;
+
+      renderStatuses();
+      renderMembers();
+    }
+
+    function renderStatuses() {
+      const u = getUser();
+      const isAdmin = !!(u && u.role === 'admin' && !u.banned);
+      const list = getStatuses();
+      const approved = list.filter(s => s.status === 'approved');
+      const pending = list.filter(s => s.status === 'pending');
+
+      document.getElementById('pendingCount').textContent = pending.length;
+      document.getElementById('approvedStatuses').innerHTML = approved.length
+        ? approved.map(s => `
+            <div class="status-item">
+              <div class="status-meta">
+                <span><span class="mood-pill">${s.mood}</span> • <strong>${s.author}</strong> • ${s.date}</span>
+                ${isAdmin ? `<button class="btn btn-danger btn-sm" onclick="removeStatus(${s.id})">Xóa</button>` : ''}
+              </div>
+              <div style="font-size:0.94rem;">${s.text}</div>
+            </div>
+          `).join('')
+        : '<div class="empty">Chưa có trạng thái nào được duyệt.</div>';
+
+      document.getElementById('pendingStatuses').innerHTML = pending.length
+        ? pending.map(s => `
+            <div class="status-item pending">
+              <div class="status-meta">
+                <span><span class="mood-pill">${s.mood}</span> • <strong>${s.author}</strong> • ${s.date}</span>
+                <div style="display:flex;gap:6px;">
+                  <button class="btn btn-success btn-sm" onclick="approveStatus(${s.id})">✅ Duyệt</button>
+                  <button class="btn btn-danger btn-sm" onclick="removeStatus(${s.id})">❌ Từ chối</button>
+                </div>
+              </div>
+              <div style="font-size:0.92rem;">${s.text}</div>
+            </div>
+          `).join('')
+        : '<div class="empty">Không có trạng thái nào chờ duyệt.</div>';
+    }
+
+    function approveStatus(id) { saveStatuses(getStatuses().map(s => s.id === id ? { ...s, status: 'approved' } : s)); renderAll(); toast('Đã duyệt trạng thái!'); }
+    function removeStatus(id) { saveStatuses(getStatuses().filter(s => s.id !== id)); renderAll(); toast('Đã xóa trạng thái!'); }
+
+    document.getElementById('statusForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const u = getUser();
+      if (!u) { openAuth('login'); toast('Đăng nhập để gửi trạng thái!'); return; }
+      if (u.banned) { alert('Tài khoản đang bị Ban!'); return; }
+      const list = getStatuses();
+      list.unshift({
+        id: Date.now(),
+        mood: document.getElementById('statusMood').value,
+        text: document.getElementById('statusText').value.trim(),
+        author: u.name,
+        date: new Date().toLocaleDateString('vi-VN'),
+        status: 'pending'
+      });
+      saveStatuses(list); e.target.reset(); renderAll(); toast('Đã gửi trạng thái chờ Admin duyệt!');
+    });
+
+    document.getElementById('profileForm').addEventListener('submit', e => {
+      e.preventDefault();
+      saveProfile({ today: document.getElementById('todayInput').value.trim(), bio: document.getElementById('bioInput').value.trim() });
+      renderAll(); toast('Đã cập nhật hồ sơ & trạng thái hôm nay!');
+    });
+
+    function renderMembers() {
+      const me = getUser();
+      document.getElementById('memberTableBody').innerHTML = getUsers().map(u => {
+        const isSelf = me && me.username === u.username;
+        return `
+          <tr>
+            <td><strong>${u.name}</strong></td>
+            <td><code>${u.username}</code></td>
+            <td><span class="${u.role === 'admin' ? 'tag-admin' : 'tag-fan'}">${u.role.toUpperCase()}</span></td>
+            <td>${u.banned ? '<span class="tag-ban">BỊ BAN</span>' : 'Hoạt động'}</td>
+            <td style="display:flex;gap:6px;flex-wrap:wrap;">
+              ${!isSelf ? `
+                <button class="btn btn-outline btn-sm" onclick="toggleRole('${u.username}')">${u.role === 'admin' ? 'Hạ Fan' : 'Lên Admin'}</button>
+                <button class="btn btn-warning btn-sm" onclick="toggleBan('${u.username}')">${u.banned ? 'Gỡ Ban' : 'Ban'}</button>
+                <button class="btn btn-danger btn-sm" onclick="kickMember('${u.username}')">Kick</button>
+              ` : '<span style="color:var(--muted);font-size:0.8rem;">Hiện tại</span>'}
+            </td>
+          </tr>`;
+      }).join('');
+    }
+
+    function toggleRole(username) { saveUsers(getUsers().map(u => u.username === username ? { ...u, role: u.role === 'admin' ? 'fan' : 'admin' } : u)); renderAll(); toast('Đã cập nhật quyền!'); }
+    function toggleBan(username) { saveUsers(getUsers().map(u => u.username === username ? { ...u, banned: !u.banned } : u)); renderAll(); toast('Đã cập nhật Ban!'); }
+    function kickMember(username) {
+      if (!confirm(`Kick tài khoản ${username}?`)) return;
+      saveUsers(getUsers().filter(u => u.username !== username)); renderAll(); toast(`Đã kick ${username}!`);
+    }
+
+    document.getElementById('addMemberForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const username = document.getElementById('newMemUser').value.trim();
+      const users = getUsers();
+      if (users.some(x => x.username === username)) return alert('Tên đăng nhập đã tồn tại!');
+      users.push({
+        name: document.getElementById('newMemName').value.trim(),
+        username,
+        password: document.getElementById('newMemPass').value,
+        role: document.getElementById('newMemRole').value,
+        banned: false
+      });
+      saveUsers(users); e.target.reset(); renderAll(); toast('Đã thêm thành viên!');
+    });
+
+    document.getElementById('videoForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const id = extractYT(document.getElementById('videoUrl').value.trim());
+      if (!id) return alert('Link YouTube không hợp lệ!');
+      saveVideo({ embedId: id, title: document.getElementById('videoTitle').value.trim() });
+      e.target.reset(); renderAll(); toast('Đã cập nhật video!');
+    });
+
+    document.getElementById('coverUpload').addEventListener('change', e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try { localStorage.setItem('ln5_cover', reader.result); renderAll(); toast('Đã cập nhật ảnh!'); }
+        catch { alert('Ảnh hơi nặng cho localStorage, hãy dùng file cover.jpg.'); }
+      };
+      reader.readAsDataURL(file);
+    });
+    function resetCover() { localStorage.removeItem('ln5_cover'); renderAll(); toast('Đã khôi phục cover.jpg'); }
+
+    function openAuth(mode) { document.getElementById('authModal').classList.add('open'); switchAuthTab(mode); }
+    function closeAuth() { document.getElementById('authModal').classList.remove('open'); }
+    function switchAuthTab(mode) {
+      const isLogin = mode === 'login';
+      document.getElementById('tabLogin').classList.toggle('active', isLogin);
+      document.getElementById('tabRegister').classList.toggle('active', !isLogin);
+      document.getElementById('loginForm').style.display = isLogin ? 'block' : 'none';
+      document.getElementById('registerForm').style.display = isLogin ? 'none' : 'block';
+    }
+    function logout() { setUser(null); localStorage.setItem('ln5_view', 'fan'); renderAll(); toast('Đã đăng xuất.'); }
+
+    document.getElementById('loginForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const u = document.getElementById('loginUser').value.trim();
+      const p = document.getElementById('loginPass').value;
+      const found = getUsers().find(x => x.username === u && x.password === p);
+      if (!found) return alert('Sai tài khoản hoặc mật khẩu!');
+      if (found.banned) return alert('Tài khoản đang bị Ban!');
+      setUser(found);
+      if (found.role === 'admin') localStorage.setItem('ln5_view', 'admin');
+      closeAuth(); renderAll(); toast(`Xin chào ${found.name}!`);
+    });
+
+    document.getElementById('registerForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const username = document.getElementById('regUser').value.trim();
+      const users = getUsers();
+      if (users.some(x => x.username === username)) return alert('Tên đăng nhập đã tồn tại!');
+      const newUser = { username, password: document.getElementById('regPass').value, name: document.getElementById('regName').value.trim(), role: 'fan', banned: false };
+      users.push(newUser); saveUsers(users); setUser(newUser); closeAuth(); renderAll(); toast('Đăng ký thành công!');
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>
