@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hanakoishi — Hồ sơ Nhân vật & Trạng thái Làng Ngọng</title>
+  <title>Làng Ngọng — Trạm Cộng Đồng Hanakoishi</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -12,25 +12,53 @@
       --primary: #2b86d6;
       --primary-dark: #164e87;
       --accent: #ff5d9e;
+      --purple: #7c3aed;
       --discord: #5865F2;
       --fb: #1877F2;
       --yt: #ef4444;
-      --bg: #eef6ff;
-      --card: #ffffff;
+      --card: rgba(255, 255, 255, 0.88);
       --text: #0f172a;
       --muted: #64748b;
-      --border: #cfe4ff;
-      --shadow: 0 12px 30px -8px rgba(22, 78, 135, 0.16);
+      --border: rgba(207, 228, 255, 0.9);
+      --shadow: 0 14px 36px -10px rgba(22, 78, 135, 0.18);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Be Vietnam Pro', sans-serif; }
-    body { background: var(--bg); color: var(--text); line-height: 1.6; overflow-x: hidden; }
 
+    /* ===== NỀN SỐNG ĐỘNG ===== */
+    body {
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+      min-height: 100vh;
+      background: linear-gradient(-45deg, #e0f2fe, #fce7f3, #ede9fe, #fef3c7, #dbeafe);
+      background-size: 400% 400%;
+      animation: bgGradientMove 18s ease infinite;
+      position: relative;
+    }
+
+    .bg-scene { position: fixed; inset: 0; z-index: -2; overflow: hidden; pointer-events: none; }
+    .blob { position: absolute; border-radius: 50%; filter: blur(75px); opacity: 0.55; animation: blobFloat 16s ease-in-out infinite; }
+    .blob-1 { width: 420px; height: 420px; background: #60a5fa; top: -100px; left: -120px; animation-duration: 18s; }
+    .blob-2 { width: 480px; height: 480px; background: #f472b6; bottom: -140px; right: -120px; animation-duration: 22s; animation-delay: -5s; }
+    .blob-3 { width: 340px; height: 340px; background: #a78bfa; top: 38%; left: 42%; animation-duration: 20s; animation-delay: -9s; }
+    .blob-4 { width: 280px; height: 280px; background: #fde047; top: 18%; right: 12%; opacity: 0.42; animation-duration: 15s; animation-delay: -3s; }
+
+    .petals-layer { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+    .petal {
+      position: absolute; top: -40px; font-size: 1.1rem; opacity: 0.72; user-select: none;
+      animation: petalFall linear infinite;
+      filter: drop-shadow(0 2px 6px rgba(255, 93, 158, 0.35));
+    }
+
+    /* Navbar */
     nav {
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(12px);
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       position: sticky; top: 0; z-index: 200;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.75);
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
       padding: 10px 22px;
       display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
     }
@@ -43,18 +71,26 @@
     }
     .nav-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
+    /* Buttons */
     .btn {
       position: relative; overflow: hidden;
-      border: none; border-radius: 10px; padding: 9px 15px;
-      font-weight: 700; font-size: 0.88rem; cursor: pointer;
+      border: none; border-radius: 10px; padding: 9px 14px;
+      font-weight: 700; font-size: 0.86rem; cursor: pointer;
       transition: transform 0.22s cubic-bezier(.34,1.56,.64,1), box-shadow 0.22s ease;
-      display: inline-flex; align-items: center; gap: 6px;
-      text-decoration: none;
+      display: inline-flex; align-items: center; gap: 6px; text-decoration: none;
     }
-    .btn:hover { transform: translateY(-2px) scale(1.02); box-shadow: 0 8px 18px -6px rgba(15,23,42,0.28); }
-    .btn-primary { background: var(--primary); color: #fff; }
-    .btn-outline { background: #fff; border: 1.5px solid var(--primary); color: var(--primary-dark); }
+    .btn::after {
+      content: ""; position: absolute; top: 0; left: -120%; width: 60%; height: 100%;
+      background: linear-gradient(120deg, transparent, rgba(255,255,255,0.45), transparent);
+      transition: left 0.5s ease;
+    }
+    .btn:hover::after { left: 140%; }
+    .btn:hover { transform: translateY(-2px) scale(1.03); box-shadow: 0 8px 18px -6px rgba(15,23,42,0.28); }
+    .btn:active { transform: scale(0.95); }
+    .btn-primary { background: linear-gradient(135deg, #2b86d6, #3b82f6); color: #fff; }
+    .btn-outline { background: rgba(255,255,255,0.92); border: 1.5px solid var(--primary); color: var(--primary-dark); }
     .btn-admin { background: linear-gradient(135deg, #ff5d9e, #8b5cf6); color: #fff; }
+    .btn-profile { background: linear-gradient(135deg, #ec4899, #f59e0b); color: #fff; }
     .btn-success { background: #10b981; color: #fff; }
     .btn-warning { background: #f59e0b; color: #fff; }
     .btn-danger { background: var(--yt); color: #fff; }
@@ -63,20 +99,22 @@
     .btn-ig { background: linear-gradient(45deg, #f58529, #dd2a7b, #8134af); color: #fff; }
     .btn-nimo { background: #6b21a8; color: #fff; }
     .btn-donate { background: linear-gradient(135deg, #f59e0b, #ef4444); color: #fff; }
-    .btn-sm { padding: 6px 11px; font-size: 0.8rem; }
+    .btn-sm { padding: 6px 11px; font-size: 0.79rem; }
 
+    /* Hero */
     .hero {
-      position: relative; width: 100%; height: 430px; overflow: hidden;
+      position: relative; width: 100%; height: 400px; overflow: hidden;
       display: flex; align-items: flex-end; justify-content: center;
-      background: linear-gradient(135deg, #60a5fa, #f9a8d4);
+      background: linear-gradient(135deg, #60a5fa, #f472b6, #a78bfa);
     }
-    .hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; transition: transform 0.6s ease; }
+    .hero:hover img { transform: scale(1.03); }
     .hero-overlay {
       position: relative; z-index: 2; width: 100%;
-      background: linear-gradient(to top, rgba(15, 23, 42, 0.88) 0%, rgba(15, 23, 42, 0.35) 65%, transparent 100%);
-      padding: 42px 24px 26px; color: #fff; text-align: center;
+      background: linear-gradient(to top, rgba(15, 23, 42, 0.88) 0%, rgba(15, 23, 42, 0.35) 60%, transparent 100%);
+      padding: 44px 24px 26px; color: #fff; text-align: center;
     }
-    .hero-title { font-size: 2.35rem; font-weight: 900; user-select: none; cursor: pointer; display: inline-block; }
+    .hero-title { font-size: 2.3rem; font-weight: 900; user-select: none; cursor: pointer; display: inline-block; }
     .hero-title .char {
       display: inline-block;
       background: linear-gradient(90deg, #ffffff, #fde047, #ff5d9e, #38bdf8, #a78bfa, #ffffff);
@@ -85,153 +123,375 @@
       filter: drop-shadow(0 3px 10px rgba(15, 23, 42, 0.75));
       animation: rgbWave 4.5s linear infinite, charBob 2.6s ease-in-out infinite;
       animation-delay: calc(var(--i) * -0.09s), calc(var(--i) * -0.12s);
-      transition: transform 0.25s cubic-bezier(.34,1.56,.64,1), filter 0.2s ease;
+      transition: transform 0.25s cubic-bezier(.34,1.56,.64,1);
     }
     .hero-title .char:hover, .hero-title .char.pop {
       transform: translateY(-16px) scale(1.36) rotate(-8deg);
       filter: drop-shadow(0 0 14px #fde047) drop-shadow(0 0 26px #ff5d9e);
     }
     .hero-title .emoji-char { -webkit-text-fill-color: initial; background: none; }
+
     .typewriter-wrap { font-size: 1.05rem; font-weight: 600; min-height: 28px; margin: 6px auto 14px; color: #fde68a; }
     .cursor { display: inline-block; width: 2px; height: 1.05em; background: #fde68a; margin-left: 3px; animation: blink 0.8s infinite; vertical-align: -2px; }
     .community-btns { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
 
-    .spark { position: fixed; pointer-events: none; z-index: 9999; font-size: 1.15rem; animation: sparkFly 0.85s ease-out forwards; }
-
-    .ticker { background: #0f172a; color: #fff; padding: 9px 0; overflow: hidden; border-bottom: 3px solid var(--accent); font-size: 0.9rem; font-weight: 600; }
+    .ticker {
+      background: rgba(15, 23, 42, 0.94);
+      color: #fff; padding: 9px 0; overflow: hidden;
+      border-bottom: 3px solid var(--accent); font-size: 0.9rem; font-weight: 600;
+    }
     .ticker-track { display: inline-block; white-space: nowrap; animation: marquee 24s linear infinite; }
     .ticker-track:hover { animation-play-state: paused; }
 
-    .container { max-width: 1180px; margin: 24px auto; padding: 0 16px; }
-    .grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 22px; align-items: start; }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-    @media (max-width: 900px) {
+    .container { max-width: 1220px; margin: 22px auto; padding: 0 16px; }
+    .grid { display: grid; grid-template-columns: 1.45fr 0.95fr; gap: 22px; align-items: start; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media (max-width: 920px) {
       .grid, .grid-2 { grid-template-columns: 1fr; }
-      .hero { height: 320px; }
+      .hero { height: 310px; }
       .hero-title { font-size: 1.65rem; }
     }
 
-    .card {
-      background: var(--card); border-radius: 16px; padding: 20px;
-      border: 1px solid var(--border); box-shadow: var(--shadow); margin-bottom: 20px;
+    /* Quick Action Bar trên trang chủ (Thông Báo, Bài Viết, Chơi Game, Giveaway) */
+    .quick-nav {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 22px;
     }
-    .card-header { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+    @media (max-width: 768px) {
+      .quick-nav { grid-template-columns: repeat(2, 1fr); }
+    }
+    .quick-btn {
+      border: 2px solid rgba(255,255,255,0.85);
+      border-radius: 18px;
+      padding: 16px 14px;
+      color: #fff;
+      font-weight: 800;
+      font-size: 1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 12px 26px -8px rgba(15,23,42,0.28);
+      transition: transform 0.22s cubic-bezier(.34,1.56,.64,1), box-shadow 0.22s ease;
+    }
+    .quick-btn:hover { transform: translateY(-4px) scale(1.02); box-shadow: 0 16px 32px -10px rgba(15,23,42,0.36); }
+    .quick-btn.active { outline: 3px solid #fde047; outline-offset: 2px; }
+    .qb-notice { background: linear-gradient(135deg, #2563eb, #38bdf8); }
+    .qb-article { background: linear-gradient(135deg, #ec4899, #f472b6); }
+    .qb-game { background: linear-gradient(135deg, #7c3aed, #a78bfa); }
+    .qb-giveaway { background: linear-gradient(135deg, #f59e0b, #ef4444); }
+    .quick-btn .qb-icon { font-size: 1.45rem; }
+
+    /* Cards */
+    .card {
+      background: var(--card);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-radius: 18px; padding: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.82);
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+    .card-header {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+      margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--border);
+    }
     .card-title { font-size: 1.15rem; font-weight: 800; color: var(--primary-dark); }
 
-    /* Hồ sơ nhân vật */
-    .char-profile { display: grid; grid-template-columns: 130px 1fr; gap: 18px; align-items: center; }
-    @media (max-width: 600px) { .char-profile { grid-template-columns: 1fr; text-align: center; } }
-    .char-avatar {
-      width: 130px; height: 130px; border-radius: 22px; object-fit: cover;
-      border: 3px solid var(--accent); margin: 0 auto; background: #fce7f3;
-    }
-    .char-tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
-    .char-tag { background: #eff6ff; color: var(--primary-dark); border: 1px solid var(--border); padding: 4px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; }
-
-    /* Banner trạng thái hôm nay */
-    .today-card {
-      background: linear-gradient(135deg, #0f172a 0%, #1e293b 55%, #3b0764 100%);
+    /* Highlight Hanakoishi */
+    .highlight-card {
+      background: linear-gradient(135deg, rgba(15,23,42,0.92) 0%, rgba(30,41,59,0.9) 52%, rgba(88,28,135,0.92) 100%);
+      backdrop-filter: blur(12px);
       color: #fff; border-radius: 20px; padding: 22px; margin-bottom: 22px;
-      border: 2px solid #f472b6; box-shadow: 0 14px 36px -10px rgba(244, 114, 182, 0.35);
+      border: 2px solid #f472b6;
+      box-shadow: 0 16px 40px -10px rgba(244, 114, 182, 0.42);
     }
-    .today-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
-    .live-badge { background: #ef4444; color: #fff; font-weight: 800; font-size: 0.84rem; padding: 6px 14px; border-radius: 999px; animation: pulseLive 1.8s infinite; }
-    .today-text { font-size: 1.08rem; font-weight: 700; color: #fde68a; margin-bottom: 12px; }
-    .hl-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
-    .hl-box { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.16); border-radius: 14px; padding: 13px; }
-    .hl-box h3 { font-size: 0.82rem; color: #f9a8d4; margin-bottom: 7px; text-transform: uppercase; }
-    .hl-links { display: flex; flex-wrap: wrap; gap: 6px; }
+    .hl-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 10px; }
+    .hl-title { font-size: 1.28rem; font-weight: 900; color: #fde68a; }
+    .live-badge {
+      background: #ef4444; color: #fff; font-weight: 800; font-size: 0.84rem;
+      padding: 6px 14px; border-radius: 999px; display: inline-flex; align-items: center; gap: 7px;
+      animation: pulseLive 1.8s infinite;
+    }
+    .hl-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin-top: 12px; }
+    .hl-box { background: rgba(255,255,255,0.09); border: 1px solid rgba(255,255,255,0.18); border-radius: 14px; padding: 14px; }
+    .hl-box h3 { font-size: 0.84rem; color: #f9a8d4; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px; }
+    .hl-links { display: flex; flex-wrap: wrap; gap: 7px; }
     .mail-text { color: #fde68a; font-weight: 700; word-break: break-all; text-decoration: none; }
 
-    /* Trạng thái fan cập nhật */
-    .status-item {
-      background: #f8fbff; border: 1px solid var(--border); border-left: 4px solid var(--accent);
-      border-radius: 12px; padding: 12px 14px; margin-bottom: 10px;
+    /* Profile */
+    .profile-hero-card {
+      background: linear-gradient(135deg, rgba(255,255,255,0.94), rgba(252,231,243,0.92), rgba(224,242,254,0.94));
+      border: 2px solid rgba(244, 114, 182, 0.55);
+      border-radius: 24px; padding: 28px; box-shadow: 0 20px 44px -14px rgba(139, 92, 246, 0.25);
+      margin-bottom: 22px; display: flex; gap: 24px; align-items: center; flex-wrap: wrap;
     }
-    .status-item.pending { border-left-color: #f59e0b; background: #fffbeb; }
-    .status-meta { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: 0.78rem; color: var(--muted); margin-bottom: 4px; }
-    .mood-pill { background: #fce7f3; color: #be185d; padding: 2px 8px; border-radius: 999px; font-weight: 800; font-size: 0.72rem; }
+    .avatar-ring {
+      width: 132px; height: 132px; border-radius: 50%; padding: 5px;
+      background: linear-gradient(135deg, #ff5d9e, #fde047, #38bdf8, #8b5cf6);
+      background-size: 300% 300%; animation: bgGradientMove 5s ease infinite; flex-shrink: 0;
+      box-shadow: 0 10px 26px rgba(255, 93, 158, 0.35);
+    }
+    .avatar-inner {
+      width: 100%; height: 100%; border-radius: 50%; overflow: hidden;
+      background: linear-gradient(135deg, #1e293b, #4c1d95);
+      display: flex; align-items: center; justify-content: center; font-size: 3rem;
+    }
+    .avatar-inner img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .profile-info { flex: 1; min-width: 240px; }
+    .profile-name { font-size: 1.9rem; font-weight: 900; background: linear-gradient(90deg, #1d4ed8, #db2777, #7c3aed); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .profile-role { color: var(--muted); font-weight: 700; font-size: 0.95rem; margin-bottom: 10px; }
+    .profile-bio { font-size: 0.95rem; color: #1e293b; margin-bottom: 14px; }
+    .profile-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .p-tag { background: rgba(255, 255, 255, 0.9); border: 1px solid #f9a8d4; color: #9d174d; padding: 4px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 700; }
+    .profile-mini-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+    .p-info-box { background: rgba(255, 255, 255, 0.82); border: 1px solid var(--border); border-radius: 14px; padding: 15px; }
+    .p-info-box h4 { font-size: 0.9rem; color: var(--primary-dark); margin-bottom: 6px; }
+    .p-info-box p, .p-info-box li { font-size: 0.88rem; color: #334155; }
+    .p-info-box ul { padding-left: 18px; }
 
-    /* Trang Admin */
-    .admin-page { display: none; border: 2px solid #8b5cf6; background: linear-gradient(180deg, #faf5ff 0%, #ffffff 100%); }
+    /* ===== MINI GAME ===== */
+    .game-arena {
+      position: relative;
+      height: 300px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #1e1b4b, #312e81, #701a75);
+      overflow: hidden;
+      border: 2px solid rgba(255,255,255,0.28);
+      user-select: none;
+    }
+    .game-hud {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .hud-pill { background: #ede9fe; color: #5b21b6; font-weight: 800; padding: 6px 14px; border-radius: 999px; font-size: 0.88rem; }
+    .game-target {
+      position: absolute;
+      font-size: 2.3rem;
+      cursor: pointer;
+      transition: transform 0.1s ease;
+      filter: drop-shadow(0 4px 10px rgba(253, 224, 71, 0.6));
+    }
+    .game-target:active { transform: scale(1.3); }
+
+    /* ===== GIVEAWAY CARD ===== */
+    .ga-card {
+      background: linear-gradient(135deg, #fff7ed, #fdf2f8);
+      border: 1.5px solid #fdba74;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+    .ga-top { display: flex; justify-content: space-between; align-items: start; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+    .ga-prize { background: #fef3c7; color: #b45309; padding: 3px 10px; border-radius: 999px; font-weight: 800; font-size: 0.78rem; }
+    .ga-winner { margin-top: 8px; background: #dcfce7; color: #166534; padding: 8px 12px; border-radius: 10px; font-weight: 700; font-size: 0.86rem; }
+
+    /* ===== TRANG ADMIN DASHBOARD CHUYÊN NGHIỆP ===== */
+    .admin-page { display: none; }
     .admin-page.active { display: block; }
-    .admin-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
-    .admin-tab { padding: 9px 15px; border-radius: 10px; border: 1px solid #ddd6fe; background: #fff; color: #5b21b6; font-weight: 700; font-size: 0.86rem; cursor: pointer; }
-    .admin-tab.active { background: #7c3aed; color: #fff; border-color: #7c3aed; }
+    .admin-shell {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 900px) {
+      .admin-shell { grid-template-columns: 1fr; }
+    }
+    .admin-sidebar {
+      background: linear-gradient(180deg, #1e1b4b 0%, #312e81 100%);
+      color: #fff;
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: 0 20px 40px -12px rgba(30, 27, 75, 0.45);
+      position: sticky;
+      top: 76px;
+    }
+    .admin-brand {
+      display: flex; align-items: center; gap: 10px;
+      padding-bottom: 14px; margin-bottom: 14px;
+      border-bottom: 1px solid rgba(255,255,255,0.14);
+    }
+    .admin-brand-badge {
+      width: 40px; height: 40px; border-radius: 12px;
+      background: linear-gradient(135deg, #ec4899, #8b5cf6);
+      display: flex; align-items: center; justify-content: center; font-size: 1.3rem;
+    }
+    .admin-menu { display: flex; flex-direction: column; gap: 6px; }
+    .admin-tab {
+      width: 100%;
+      text-align: left;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: none;
+      background: transparent;
+      color: rgba(255,255,255,0.78);
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease;
+    }
+    .admin-tab:hover { background: rgba(255,255,255,0.1); color: #fff; transform: translateX(3px); }
+    .admin-tab.active {
+      background: linear-gradient(135deg, #ec4899, #7c3aed);
+      color: #fff;
+      box-shadow: 0 8px 20px -6px rgba(236, 72, 153, 0.55);
+    }
+    .admin-main {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(16px);
+      border-radius: 20px;
+      border: 1px solid rgba(221, 214, 254, 0.9);
+      padding: 24px;
+      box-shadow: 0 18px 42px -12px rgba(76, 29, 149, 0.18);
+    }
+    .admin-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 20px; }
+    .stat-box {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-top: 4px solid #7c3aed;
+      border-radius: 14px;
+      padding: 14px;
+      box-shadow: 0 6px 16px -8px rgba(15,23,42,0.1);
+    }
+    .stat-box.s-blue { border-top-color: #2563eb; }
+    .stat-box.s-pink { border-top-color: #ec4899; }
+    .stat-box.s-amber { border-top-color: #f59e0b; }
+    .stat-box.s-red { border-top-color: #ef4444; }
+    .stat-label { font-size: 0.78rem; color: var(--muted); font-weight: 700; }
+    .stat-num { font-size: 1.6rem; font-weight: 900; color: #0f172a; margin-top: 2px; }
+
+    .log-item {
+      padding: 9px 12px;
+      border-left: 3px solid #8b5cf6;
+      background: #f8fafc;
+      border-radius: 8px;
+      margin-bottom: 8px;
+      font-size: 0.85rem;
+      display: flex; justify-content: space-between; gap: 10px;
+    }
+
+    /* Tables */
     .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
     th, td { padding: 10px 12px; border-bottom: 1px solid #e2e8f0; text-align: left; }
     th { background: #f3e8ff; color: #4c1d95; font-weight: 800; }
-    .tag-admin { background: #ede9fe; color: #6d28d9; padding: 2px 8px; border-radius: 999px; font-weight: 800; font-size: 0.74rem; }
-    .tag-fan { background: #e0f2fe; color: #0369a1; padding: 2px 8px; border-radius: 999px; font-weight: 800; font-size: 0.74rem; }
-    .tag-ban { background: #fee2e2; color: #b91c1c; padding: 2px 8px; border-radius: 999px; font-weight: 800; font-size: 0.74rem; }
+    .tag-admin { background: #ede9fe; color: #6d28d9; padding: 2px 8px; border-radius: 999px; font-weight: 800; font-size: 0.73rem; }
+    .tag-fan { background: #e0f2fe; color: #0369a1; padding: 2px 8px; border-radius: 999px; font-weight: 800; font-size: 0.73rem; }
+    .tag-ban { background: #fee2e2; color: #b91c1c; padding: 2px 8px; border-radius: 999px; font-weight: 800; font-size: 0.73rem; }
 
-    .video-wrapper { position: relative; width: 100%; padding-bottom: 56.25%; border-radius: 12px; overflow: hidden; background: #0f172a; margin-bottom: 10px; }
-    .video-wrapper iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: none; }
+    /* Posts */
+    .post {
+      background: rgba(248, 251, 255, 0.94); border: 1px solid var(--border); border-left: 4px solid var(--primary);
+      border-radius: 12px; padding: 14px; margin-bottom: 12px;
+    }
+    .post.article { border-left-color: var(--accent); background: rgba(255, 247, 251, 0.94); }
+    .post.pinned { border: 1.5px solid #f59e0b; background: #fffbeb; }
+    .post-meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 0.8rem; color: var(--muted); margin-bottom: 6px; }
+    .badge { padding: 3px 9px; border-radius: 999px; font-weight: 800; font-size: 0.72rem; }
+    .badge-notice { background: #dbeafe; color: #1d4ed8; }
+    .badge-article { background: #fce7f3; color: #be185d; }
+    .badge-pin { background: #fef3c7; color: #b45309; }
 
-    .form-group { margin-bottom: 11px; }
+    .form-group { margin-bottom: 12px; }
     .form-group label { display: block; font-size: 0.84rem; font-weight: 700; margin-bottom: 4px; }
     .form-control { width: 100%; padding: 9px 12px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 0.9rem; background: #fff; }
-    textarea.form-control { min-height: 76px; resize: vertical; }
+    textarea.form-control { min-height: 88px; resize: vertical; }
 
-    .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65); display: none; align-items: center; justify-content: center; z-index: 999; padding: 16px; }
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65);
+      display: none; align-items: center; justify-content: center; z-index: 999; padding: 16px;
+    }
     .modal-backdrop.open { display: flex; }
     .modal { background: #fff; border-radius: 16px; width: 100%; max-width: 420px; padding: 22px; position: relative; }
     .modal-close { position: absolute; top: 12px; right: 14px; border: none; background: none; font-size: 1.4rem; cursor: pointer; }
     .tabs { display: flex; gap: 8px; margin-bottom: 14px; }
     .tab-btn { flex: 1; padding: 8px; border: none; border-radius: 10px; background: #f1f5f9; font-weight: 700; cursor: pointer; }
     .tab-btn.active { background: var(--primary); color: #fff; }
-    .user-pill { background: #eff6ff; border: 1px solid var(--border); padding: 6px 12px; border-radius: 999px; font-size: 0.85rem; font-weight: 700; color: var(--primary-dark); }
-    .toast { position: fixed; bottom: 20px; right: 20px; background: #0f172a; color: #fff; padding: 11px 16px; border-radius: 10px; font-size: 0.88rem; z-index: 1500; display: none; }
-    .empty { text-align: center; color: var(--muted); padding: 18px 0; font-size: 0.9rem; }
 
+    .user-pill { background: #eff6ff; border: 1px solid var(--border); padding: 6px 12px; border-radius: 999px; font-size: 0.84rem; font-weight: 700; color: var(--primary-dark); }
+    .toast { position: fixed; bottom: 20px; right: 20px; background: #0f172a; color: #fff; padding: 11px 16px; border-radius: 10px; font-size: 0.88rem; z-index: 1500; display: none; }
+    .empty { text-align: center; color: var(--muted); padding: 24px 0; font-size: 0.92rem; }
+    .spark { position: fixed; pointer-events: none; z-index: 9999; font-size: 1.15rem; animation: sparkFly 0.85s ease-out forwards; }
+
+    @keyframes bgGradientMove { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+    @keyframes blobFloat { 0%,100% { transform: translate(0,0) scale(1); } 33% { transform: translate(35px,-28px) scale(1.08); } 66% { transform: translate(-25px,24px) scale(0.95); } }
+    @keyframes petalFall { 0% { transform: translateY(-40px) translateX(0) rotate(0deg); opacity: 0; } 10% { opacity: 0.8; } 90% { opacity: 0.7; } 100% { transform: translateY(110vh) translateX(90px) rotate(360deg); opacity: 0; } }
     @keyframes shineText { to { background-position: 300% center; } }
     @keyframes rgbWave { 0% { background-position: 0% center; } 100% { background-position: 320% center; } }
-    @keyframes charBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+    @keyframes charBob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
     @keyframes blink { 0%,49% { opacity: 1; } 50%,100% { opacity: 0; } }
     @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
-    @keyframes pulseLive { 0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); } 50% { box-shadow: 0 0 0 9px rgba(239, 68, 68, 0); } }
-    @keyframes sparkFly {
-      0% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
-      100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(0.4) rotate(240deg); opacity: 0; }
-    }
+    @keyframes pulseLive { 0%,100% { box-shadow: 0 0 0 0 rgba(239,68,68,0.7); } 50% { box-shadow: 0 0 0 9px rgba(239,68,68,0); } }
+    @keyframes sparkFly { 0% { transform: translate(-50%,-50%) scale(1); opacity: 1; } 100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(0.4) rotate(240deg); opacity: 0; } }
   </style>
 </head>
 <body>
 
+  <!-- NỀN SỐNG ĐỘNG -->
+  <div class="bg-scene" aria-hidden="true">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+    <div class="blob blob-4"></div>
+  </div>
+  <div class="petals-layer" id="petalsLayer" aria-hidden="true"></div>
+
   <nav>
-    <a href="#" class="brand" onclick="setView('fan')">🐍 <span class="brand-grad">LÀNG NGỌNG</span></a>
+    <a href="#" class="brand" onclick="setView('fan'); return false;">🐍 <span class="brand-grad">LÀNG NGỌNG</span></a>
     <div class="nav-actions" id="navActions"></div>
   </nav>
 
+  <!-- ================= TRANG CHỦ ================= -->
   <div id="fanView">
     <header class="hero">
-      <img id="heroCoverImg" src="cover.jpg" alt="Ảnh bìa Hanakoishi" onerror="this.style.opacity='0.2'">
+      <img id="heroCoverImg" src="cover.jpg" alt="Ảnh bìa Làng Ngọng" onerror="this.style.opacity='0.2'">
       <div class="hero-overlay">
         <h1 class="hero-title" id="interactiveTitle">Chào mừng đến với Làng Ngọng 🌸</h1>
         <div class="typewriter-wrap"><span id="typewriter"></span><span class="cursor"></span></div>
         <div class="community-btns">
-          <a href="https://discord.gg/bAvcrjMbp" target="_blank" rel="noopener noreferrer" class="btn btn-discord">🎮 Discord</a>
-          <a href="https://www.facebook.com/groups/hanakoishi" target="_blank" rel="noopener noreferrer" class="btn btn-fb">👥 Group FB</a>
-          <a href="https://www.youtube.com/c/Hanakoishi" target="_blank" rel="noopener noreferrer" class="btn btn-danger">▶️ YouTube</a>
+          <a href="https://discord.gg/bAvcrjMbp" target="_blank" rel="noopener noreferrer" class="btn btn-discord">🎮 Tham gia Discord</a>
+          <a href="https://www.facebook.com/groups/hanakoishi" target="_blank" rel="noopener noreferrer" class="btn btn-fb">👥 Tham gia Group Facebook</a>
+          <button type="button" class="btn btn-profile" onclick="setView('profile')">👤 Xem Profile Hanakoishi</button>
         </div>
       </div>
     </header>
 
     <div class="ticker">
-      <div class="ticker-track">
-        🐍 Hồ sơ nhân vật Hanakoishi — Làng Ngọng • 🔴 Lịch live: 16h00 - 20h00 mỗi ngày (trừ Thứ 2) • &nbsp;&nbsp;&nbsp;&nbsp;
-        🐍 Hồ sơ nhân vật Hanakoishi — Làng Ngọng • 🔴 Lịch live: 16h00 - 20h00 mỗi ngày (trừ Thứ 2) •
-      </div>
+      <div class="ticker-track" id="tickerText"></div>
     </div>
 
     <main class="container">
-      <section class="today-card">
-        <div class="today-top">
-          <div style="font-size:1.25rem; font-weight:900; color:#fde68a;">📌 Hôm nay Hana có gì?</div>
-          <div class="live-badge">🔴 Live: 16h00 – 20h00 (trừ Thứ 2)</div>
+      <!-- 4 NÚT CHUYỂN MỤC: THÔNG BÁO, BÀI VIẾT, CHƠI GAME, GIVEAWAY -->
+      <section class="quick-nav" aria-label="Điều hướng nhanh">
+        <button class="quick-btn qb-notice active" data-home="notice" onclick="switchHomeSection('notice')">
+          <span class="qb-icon">📢</span> Thông Báo
+        </button>
+        <button class="quick-btn qb-article" data-home="article" onclick="switchHomeSection('article')">
+          <span class="qb-icon">📝</span> Bài Viết
+        </button>
+        <button class="quick-btn qb-game" data-home="game" onclick="switchHomeSection('game')">
+          <span class="qb-icon">🎮</span> Chơi Game
+        </button>
+        <button class="quick-btn qb-giveaway" data-home="giveaway" onclick="switchHomeSection('giveaway')">
+          <span class="qb-icon">🎁</span> Giveaway
+        </button>
+      </section>
+
+      <section class="highlight-card">
+        <div class="hl-top">
+          <div class="hl-title">✨ Thông tin chính thức — Hanakoishi</div>
+          <div class="live-badge">🔴 Live: 16h00 – 20h00 mỗi ngày (trừ Thứ 2)</div>
         </div>
-        <div class="today-text" id="todayHighlightText">Đang chuẩn bị lên sóng cùng Làng Ngọng!</div>
+        <p style="font-size:0.93rem; opacity:0.94;">
+          Đừng quên Subscribe và bấm nút chuông để theo dõi video cũng như livestream hằng ngày của Hana nhé!
+        </p>
         <div class="hl-grid">
           <div class="hl-box">
             <h3>💼 Liên hệ công việc</h3>
@@ -244,11 +504,12 @@
               <a class="btn btn-nimo btn-sm" href="https://nimo.tv/hanakoishi" target="_blank" rel="noopener noreferrer">NimoTV</a>
               <a class="btn btn-fb btn-sm" href="https://www.facebook.com/hanakoishi1242" target="_blank" rel="noopener noreferrer">FB cá nhân</a>
               <a class="btn btn-fb btn-sm" href="https://www.facebook.com/Hanakoishi1242002" target="_blank" rel="noopener noreferrer">Fanpage</a>
+              <a class="btn btn-fb btn-sm" href="https://www.facebook.com/groups/hanakoishi" target="_blank" rel="noopener noreferrer">Group FB</a>
               <a class="btn btn-ig btn-sm" href="https://www.instagram.com/hanakoishi" target="_blank" rel="noopener noreferrer">Instagram</a>
             </div>
           </div>
           <div class="hl-box">
-            <h3>💖 Donate</h3>
+            <h3>💖 Donate ủng hộ</h3>
             <div class="hl-links">
               <a class="btn btn-donate btn-sm" href="https://playerduo.net/hanakoishi202" target="_blank" rel="noopener noreferrer">PlayerDuo</a>
               <a class="btn btn-donate btn-sm" href="https://streamlabs.com/hanakoishi/tip" target="_blank" rel="noopener noreferrer">Streamlabs</a>
@@ -260,148 +521,283 @@
 
       <div class="grid">
         <section>
-          <div class="card">
+          <!-- MỤC THÔNG BÁO -->
+          <div class="card" id="homeSec-notice">
             <div class="card-header">
-              <div class="card-title">🪪 Giới thiệu nhân vật — Hanakoishi</div>
+              <div class="card-title">📢 Thông Báo Từ Admin</div>
             </div>
-            <div class="char-profile">
-              <img id="charAvatarImg" src="cover.jpg" alt="Avatar Hanakoishi" class="char-avatar" onerror="this.style.background='#fce7f3'">
-              <div>
-                <h2 style="font-size:1.3rem; color:var(--primary-dark);">Hanakoishi (Làng Ngọng)</h2>
-                <p id="charBio" style="font-size:0.93rem; color:#334155; margin-top:4px;">
-                  Nhân vật/streamer đồng hành cùng cộng đồng Làng Ngọng với phong cách vui nhộn, gần gũi và các buổi trò chuyện, chơi game hằng ngày.
-                </p>
-                <div class="char-tags">
-                  <span class="char-tag">🐍 Mascot Làng Ngọng</span>
-                  <span class="char-tag">🎮 Stream & Giao lưu</span>
-                  <span class="char-tag">⏰ 16h00 - 20h00</span>
-                </div>
+            <div id="noticeList"></div>
+          </div>
+
+          <!-- MỤC BÀI VIẾT -->
+          <div class="card" id="homeSec-article" style="display:none;">
+            <div class="card-header">
+              <div class="card-title">📝 Bài Viết Làng Ngọng</div>
+            </div>
+            <div id="articleList"></div>
+          </div>
+
+          <!-- MỤC CHƠI GAME -->
+          <div class="card" id="homeSec-game" style="display:none;">
+            <div class="card-header">
+              <div class="card-title">🎮 Mini Game: Bắt Hoa Anh Đào Hanakoishi</div>
+              <button class="btn btn-admin btn-sm" id="startGameBtn" onclick="startGame()">▶️ Bắt đầu chơi</button>
+            </div>
+            <div class="game-hud">
+              <span class="hud-pill">⭐ Điểm: <strong id="gameScore">0</strong></span>
+              <span class="hud-pill">⏱️ Thời gian: <strong id="gameTime">20</strong>s</span>
+              <span class="hud-pill">🏆 Kỷ lục: <strong id="gameBest">0</strong></span>
+            </div>
+            <div class="game-arena" id="gameArena">
+              <div id="gameHint" style="color:rgba(255,255,255,0.85); text-align:center; padding-top:125px; font-weight:700;">
+                Bấm “Bắt đầu chơi” rồi chạm nhanh vào 🌸 (+1), 💖 (+2), 🐍 (+3)!
               </div>
             </div>
           </div>
 
-          <div class="card">
+          <!-- MỤC GIVEAWAY -->
+          <div class="card" id="homeSec-giveaway" style="display:none;">
             <div class="card-header">
-              <div class="card-title">💬 Fan cập nhật trạng thái hôm nay của Hana</div>
+              <div class="card-title">🎁 Giveaway Làng Ngọng</div>
             </div>
-            <form id="statusForm">
-              <div class="grid-2">
-                <div class="form-group">
-                  <label>Nhãn trạng thái</label>
-                  <select class="form-control" id="statusMood">
-                    <option value="🔴 Đang live">🔴 Đang live</option>
-                    <option value="🎮 Đang chơi game">🎮 Đang chơi game</option>
-                    <option value="☕ Nghỉ giải lao">☕ Nghỉ giải lao</option>
-                    <option value="📅 Sắp lên sóng">📅 Sắp lên sóng</option>
-                  </select>
-                </div>
-                <div class="form-group">
-                  <label>Tóm tắt ngắn</label>
-                  <input type="text" class="form-control" id="statusText" required placeholder="VD: Hana đang đọc bình luận Làng Ngọng...">
-                </div>
-              </div>
-              <button type="submit" class="btn btn-primary">📤 Gửi cập nhật (Chờ duyệt)</button>
-            </form>
-          </div>
-
-          <div class="card">
-            <div class="card-header">
-              <div class="card-title">🗓️ Nhật ký trạng thái đã duyệt</div>
-            </div>
-            <div id="approvedStatuses"></div>
+            <div id="giveawayPublicList"></div>
           </div>
         </section>
 
         <aside>
-          <div class="card">
-            <div class="card-header">
-              <div class="card-title">🎬 Clip tiêu biểu của Hana</div>
+          <div class="card" style="text-align:center;">
+            <div class="card-header" style="justify-content:center;">
+              <div class="card-title">👤 Giới thiệu Hanakoishi</div>
             </div>
-            <div class="video-wrapper">
-              <iframe
-                id="ytPlayer"
-                src="https://www.youtube-nocookie.com/embed/hlB2CPMy7XM?rel=0"
-                referrerpolicy="strict-origin-when-cross-origin"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowfullscreen>
-              </iframe>
+            <div class="avatar-ring" style="width:104px; height:104px; margin:0 auto 12px;">
+              <div class="avatar-inner">
+                <img
+                  src="https://cdn.discordapp.com/attachments/1586972024964915290/1587492838831034379/500762208_1485361279507267_7656289462406506050_n.png?ex=6b37c66a&is=6b3674ea&hm=10f0f63111a2bbc39b19ae987cee7cca858a64ab287e1efdd192dc75a2d75110&"
+                  alt="Hanakoishi"
+                  onerror="this.replaceWith('🌸')"
+                >
+              </div>
             </div>
-            <h4 id="ytTitle" style="font-size:0.95rem; color:var(--primary-dark); margin-bottom:10px;"></h4>
-            <a id="ytWatchLink" href="https://www.youtube.com/watch?v=hlB2CPMy7XM" target="_blank" rel="noopener noreferrer" class="btn btn-danger btn-sm" style="width:100%; justify-content:center;">
-              Xem trên YouTube
-            </a>
+            <h3 style="font-size:1.25rem; color:var(--primary-dark); font-weight:900;">Hanakoishi</h3>
+            <p style="font-size:0.86rem; color:var(--muted); margin-bottom:10px;">Creator • Streamer • Trạm trưởng Làng Ngọng</p>
+            <p style="font-size:0.9rem; margin-bottom:14px;">
+              Nơi tụ họp của anh em Làng Ngọng cùng những buổi livestream vui vẻ mỗi chiều!
+            </p>
+            <div class="profile-tags" style="justify-content:center;">
+              <span class="p-tag">🐍 Làng Ngọng</span>
+              <span class="p-tag">🎮 Gaming</span>
+              <span class="p-tag">🔴 Live 16h–20h</span>
+            </div>
+            <button class="btn btn-profile" style="width:100%; justify-content:center;" onclick="setView('profile')">
+              Xem chi tiết Profile →
+            </button>
           </div>
         </aside>
       </div>
     </main>
   </div>
 
-  <main class="container">
-    <section class="card admin-page" id="adminPage">
-      <div class="card-header">
-        <div class="card-title">🛰️ TRANG QUẢN TRỊ ADMIN LÀNG NGỌNG</div>
-        <button class="btn btn-outline btn-sm" onclick="setView('fan')">← Quay về trang nhân vật</button>
-      </div>
+  <!-- ================= TRANG PROFILE ================= -->
+  <main class="container" id="profileView" style="display:none;">
+    <div style="margin-bottom:14px;">
+      <button class="btn btn-outline btn-sm" onclick="setView('fan')">← Quay về Trang chủ</button>
+    </div>
 
-      <div class="admin-tabs">
-        <button class="admin-tab active" data-tab="mod" onclick="switchAdminTab('mod')">🛡️ Duyệt trạng thái (<span id="pendingCount">0</span>)</button>
-        <button class="admin-tab" data-tab="profile" onclick="switchAdminTab('profile')">🪪 Hồ sơ & Trạng thái hôm nay</button>
-        <button class="admin-tab" data-tab="members" onclick="switchAdminTab('members')">👥 Thành viên & Admin</button>
-        <button class="admin-tab" data-tab="media" onclick="switchAdminTab('media')">🎬 Video & Ảnh bìa</button>
-      </div>
-
-      <div id="adminTab-mod">
-        <div id="pendingStatuses"></div>
-      </div>
-
-      <div id="adminTab-profile" style="display:none;">
-        <form id="profileForm">
-          <div class="form-group">
-            <label>Dòng nổi bật "Hôm nay Hana có gì?"</label>
-            <input type="text" class="form-control" id="todayInput" required>
-          </div>
-          <div class="form-group">
-            <label>Giới thiệu nhân vật</label>
-            <textarea class="form-control" id="bioInput" required></textarea>
-          </div>
-          <button type="submit" class="btn btn-admin">💾 Lưu hồ sơ & trạng thái</button>
-        </form>
-      </div>
-
-      <div id="adminTab-members" style="display:none;">
-        <form id="addMemberForm" class="card" style="background:#f8fafc; margin-bottom:16px;">
-          <h3 style="font-size:1rem; margin-bottom:10px; color:#4c1d95;">➕ Thêm thành viên / Admin</h3>
-          <div class="grid-2">
-            <div class="form-group"><label>Tên hiển thị</label><input type="text" class="form-control" id="newMemName" required></div>
-            <div class="form-group"><label>Tên đăng nhập</label><input type="text" class="form-control" id="newMemUser" required></div>
-            <div class="form-group"><label>Mật khẩu</label><input type="text" class="form-control" id="newMemPass" required></div>
-            <div class="form-group">
-              <label>Quyền</label>
-              <select class="form-control" id="newMemRole">
-                <option value="admin">Admin</option>
-                <option value="fan">Fan</option>
-              </select>
-            </div>
-          </div>
-          <button type="submit" class="btn btn-success">➕ Tạo tài khoản</button>
-        </form>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>Tên</th><th>Username</th><th>Quyền</th><th>Trạng thái</th><th>Tác vụ</th></tr></thead>
-            <tbody id="memberTableBody"></tbody>
-          </table>
+    <section class="profile-hero-card">
+      <div class="avatar-ring">
+        <div class="avatar-inner">
+          <img
+            src="https://cdn.discordapp.com/attachments/1586972024964915290/1587492838831034379/500762208_1485361279507267_7656289462406506050_n.png?ex=6b37c66a&is=6b3674ea&hm=10f0f63111a2bbc39b19ae987cee7cca858a64ab287e1efdd192dc75a2d75110&"
+            alt="Hanakoishi"
+            onerror="this.replaceWith('🌸')"
+          >
         </div>
       </div>
+      <div class="profile-info">
+        <div class="profile-name">Hanakoishi</div>
+        <div class="profile-role">Content Creator • Streamer • Chủ nhiệm Làng Ngọng 🐍</div>
+        <p class="profile-bio">
+          Chào mừng bạn đến với trang giới thiệu chính thức của <strong>Hanakoishi</strong>! Mình là người đồng hành cùng đại gia đình <strong>Làng Ngọng</strong> qua các buổi livestream tràn ngập tiếng cười, game vui nhộn và những màn "nói ngọng" thương hiệu.
+        </p>
+        <div class="profile-tags">
+          <span class="p-tag">✨ Hài hước &amp; Năng lượng</span>
+          <span class="p-tag">🎮 Streamer / YouTuber</span>
+          <span class="p-tag">🌸 Cộng đồng Làng Ngọng</span>
+          <span class="p-tag">🔴 Live trừ Thứ 2</span>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <a class="btn btn-danger btn-sm" href="https://www.youtube.com/c/Hanakoishi" target="_blank" rel="noopener noreferrer">▶️ YouTube</a>
+          <a class="btn btn-nimo btn-sm" href="https://nimo.tv/hanakoishi" target="_blank" rel="noopener noreferrer">📺 NimoTV</a>
+          <a class="btn btn-fb btn-sm" href="https://www.facebook.com/Hanakoishi1242002" target="_blank" rel="noopener noreferrer">📘 Fanpage</a>
+          <a class="btn btn-ig btn-sm" href="https://www.instagram.com/hanakoishi" target="_blank" rel="noopener noreferrer">📸 Instagram</a>
+          <a class="btn btn-discord btn-sm" href="https://discord.gg/bAvcrjMbp" target="_blank" rel="noopener noreferrer">🎮 Discord</a>
+        </div>
+      </div>
+    </section>
 
-      <div id="adminTab-media" style="display:none;">
-        <div class="grid-2">
-          <form id="videoForm">
-            <div class="form-group"><label>Link YouTube</label><input type="url" class="form-control" id="videoUrl" required></div>
-            <div class="form-group"><label>Tiêu đề video</label><input type="text" class="form-control" id="videoTitle" required></div>
-            <button type="submit" class="btn btn-primary">🎬 Cập nhật Video</button>
-          </form>
-          <div>
-            <div class="form-group"><label>Tải ảnh bìa / avatar</label><input type="file" class="form-control" id="coverUpload" accept="image/*"></div>
+    <div class="card">
+      <div class="card-header"><div class="card-title">📋 Thông tin chi tiết</div></div>
+      <div class="profile-mini-grid">
+        <div class="p-info-box"><h4>🔴 Lịch Livestream</h4><p><strong>16h00 – 20h00</strong> mỗi ngày (nghỉ Thứ 2).</p></div>
+        <div class="p-info-box"><h4>🎯 Nội dung chính</h4><ul><li>Livestream giao lưu &amp; chơi game</li><li>Video giải trí, highlight hài hước</li><li>Sự kiện &amp; Giveaway cộng đồng</li></ul></div>
+        <div class="p-info-box"><h4>💼 Liên hệ công việc</h4><p><a href="mailto:hanakoishi1242@gmail.com" style="color:var(--primary-dark); font-weight:700;">hanakoishi1242@gmail.com</a></p></div>
+        <div class="p-info-box"><h4>💖 Ủng hộ Hanakoishi</h4>
+          <div class="hl-links" style="margin-top:8px;">
+            <a class="btn btn-donate btn-sm" href="https://playerduo.net/hanakoishi202" target="_blank" rel="noopener noreferrer">PlayerDuo</a>
+            <a class="btn btn-donate btn-sm" href="https://streamlabs.com/hanakoishi/tip" target="_blank" rel="noopener noreferrer">Streamlabs</a>
+            <a class="btn btn-donate btn-sm" href="https://wescan.vn/hanakoishi" target="_blank" rel="noopener noreferrer">Wescan</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ================= TRANG QUẢN TRỊ ADMIN CHUYÊN NGHIỆP ================= -->
+  <main class="container">
+    <section class="admin-page" id="adminPage">
+      <div class="admin-shell">
+        <aside class="admin-sidebar">
+          <div class="admin-brand">
+            <div class="admin-brand-badge">🛰️</div>
+            <div>
+              <div style="font-weight:900; font-size:1rem;">ADMIN PANEL</div>
+              <div style="font-size:0.75rem; opacity:0.75;">Làng Ngọng Hanakoishi</div>
+            </div>
+          </div>
+          <div class="admin-menu">
+            <button class="admin-tab active" data-tab="overview" onclick="switchAdminTab('overview')">📊 Tổng quan &amp; Nhật ký</button>
+            <button class="admin-tab" data-tab="publish" onclick="switchAdminTab('publish')">✍️ Đăng nội dung mới</button>
+            <button class="admin-tab" data-tab="manage" onclick="switchAdminTab('manage')">🗂️ Quản lý bài đăng</button>
+            <button class="admin-tab" data-tab="giveaway" onclick="switchAdminTab('giveaway')">🎁 Quản lý Giveaway</button>
+            <button class="admin-tab" data-tab="members" onclick="switchAdminTab('members')">👥 Thành viên &amp; Admin</button>
+            <button class="admin-tab" data-tab="settings" onclick="switchAdminTab('settings')">⚙️ Giao diện &amp; Cài đặt</button>
+            <button class="admin-tab" onclick="setView('fan')" style="margin-top:8px; border:1px solid rgba(255,255,255,0.2);">🏠 Về Trang chủ</button>
+          </div>
+        </aside>
+
+        <div class="admin-main">
+          <!-- TỔNG QUAN -->
+          <div id="adminTab-overview">
+            <div class="card-header">
+              <div class="card-title">📊 Bảng điều khiển tổng quan</div>
+            </div>
+            <div class="admin-stats">
+              <div class="stat-box s-blue"><div class="stat-label">Thông báo</div><div class="stat-num" id="statNotice">0</div></div>
+              <div class="stat-box s-pink"><div class="stat-label">Bài viết</div><div class="stat-num" id="statArticle">0</div></div>
+              <div class="stat-box s-amber"><div class="stat-label">Giveaway</div><div class="stat-num" id="statGiveaway">0</div></div>
+              <div class="stat-box"><div class="stat-label">Thành viên</div><div class="stat-num" id="statUsers">0</div></div>
+              <div class="stat-box s-red"><div class="stat-label">Đang bị Ban</div><div class="stat-num" id="statBanned">0</div></div>
+            </div>
+            <h4 style="font-size:0.95rem; color:#4c1d95; margin-bottom:10px;">🕒 Nhật ký hoạt động gần đây</h4>
+            <div id="adminLogList"></div>
+          </div>
+
+          <!-- ĐĂNG NỘI DUNG -->
+          <div id="adminTab-publish" style="display:none;">
+            <div class="card-header">
+              <div class="card-title">✍️ Đăng Thông Báo / Bài Viết</div>
+            </div>
+            <form id="adminPostForm">
+              <div class="grid-2">
+                <div class="form-group">
+                  <label>Chuyên mục</label>
+                  <select class="form-control" id="adminPostType">
+                    <option value="notice">📢 Thông Báo chính thức</option>
+                    <option value="article">📝 Bài Viết cộng đồng</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>Tiêu đề</label>
+                  <input type="text" class="form-control" id="adminPostTitle" required placeholder="Nhập tiêu đề...">
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Nội dung</label>
+                <textarea class="form-control" id="adminPostContent" required placeholder="Nhập nội dung gửi tới Làng Ngọng..."></textarea>
+              </div>
+              <label style="display:flex; align-items:center; gap:8px; font-size:0.88rem; font-weight:700; margin-bottom:14px; cursor:pointer;">
+                <input type="checkbox" id="adminPostPin"> 📌 Ghim bài này lên đầu trang
+              </label>
+              <button type="submit" class="btn btn-admin">🚀 Đăng bài ngay</button>
+            </form>
+          </div>
+
+          <!-- QUẢN LÝ BÀI ĐĂNG -->
+          <div id="adminTab-manage" style="display:none;">
+            <div class="card-header">
+              <div class="card-title">🗂️ Quản lý toàn bộ bài đã đăng</div>
+              <button class="btn btn-danger btn-sm" onclick="clearAllPosts()">🗑️ Xóa tất cả bài</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Loại</th>
+                    <th>Tiêu đề</th>
+                    <th>Tác giả</th>
+                    <th>Ngày</th>
+                    <th>Tác vụ</th>
+                  </tr>
+                </thead>
+                <tbody id="managePostsBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- QUẢN LÝ GIVEAWAY -->
+          <div id="adminTab-giveaway" style="display:none;">
+            <div class="card-header">
+              <div class="card-title">🎁 Tạo &amp; Quản lý Giveaway</div>
+            </div>
+            <form id="addGiveawayForm" class="card" style="background:#fff7ed; border-color:#fed7aa; margin-bottom:16px;">
+              <div class="grid-2">
+                <div class="form-group"><label>Tên sự kiện Giveaway</label><input type="text" class="form-control" id="gaTitle" required placeholder="VD: Giveaway thẻ game 200K"></div>
+                <div class="form-group"><label>Phần thưởng</label><input type="text" class="form-control" id="gaPrize" required placeholder="VD: 2 x Thẻ Garena 100K"></div>
+                <div class="form-group"><label>Hạn tham gia</label><input type="text" class="form-control" id="gaEnd" required placeholder="VD: 22h00 Chủ nhật"></div>
+                <div class="form-group"><label>Thể lệ ngắn</label><input type="text" class="form-control" id="gaDesc" placeholder="VD: Đăng nhập & bấm tham gia!"></div>
+              </div>
+              <button type="submit" class="btn btn-donate">🎁 Mở Giveaway</button>
+            </form>
+            <div id="adminGiveawayList"></div>
+          </div>
+
+          <!-- QUẢN LÝ THÀNH VIÊN -->
+          <div id="adminTab-members" style="display:none;">
+            <div class="card-header"><div class="card-title">👥 Quản lý Thành viên &amp; Admin</div></div>
+            <form id="addMemberForm" class="card" style="background:#f8fafc; margin-bottom:16px;">
+              <h4 style="font-size:0.95rem; margin-bottom:10px; color:#4c1d95;">➕ Thêm tài khoản mới</h4>
+              <div class="grid-2">
+                <div class="form-group"><label>Tên hiển thị</label><input type="text" class="form-control" id="newMemName" required placeholder="VD: Mod Làng Ngọng"></div>
+                <div class="form-group"><label>Username</label><input type="text" class="form-control" id="newMemUser" required placeholder="vd: mod_hana"></div>
+                <div class="form-group"><label>Mật khẩu</label><input type="text" class="form-control" id="newMemPass" required placeholder="Tạo mật khẩu..."></div>
+                <div class="form-group">
+                  <label>Quyền hạn</label>
+                  <select class="form-control" id="newMemRole"><option value="admin">Admin</option><option value="fan">Fan</option></select>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-success">➕ Tạo tài khoản</button>
+            </form>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Tên hiển thị</th><th>Username</th><th>Quyền</th><th>Trạng thái</th><th>Tác vụ</th></tr></thead>
+                <tbody id="memberTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- CÀI ĐẶT & GIAO DIỆN -->
+          <div id="adminTab-settings" style="display:none;">
+            <div class="card-header"><div class="card-title">⚙️ Giao diện, Chữ chạy &amp; Sao lưu</div></div>
+            <div class="form-group">
+              <label>Đổi dòng chữ chạy (Ticker) dưới ảnh bìa</label>
+              <input type="text" class="form-control" id="tickerInput" placeholder="Nhập nội dung chữ chạy...">
+            </div>
+            <button class="btn btn-primary btn-sm" onclick="saveTickerSetting()" style="margin-bottom:18px;">💾 Lưu chữ chạy</button>
+
+            <div class="form-group">
+              <label>Tải ảnh bìa Làng Ngọng từ máy</label>
+              <input type="file" class="form-control" id="coverUpload" accept="image/*">
+            </div>
             <button type="button" class="btn btn-outline btn-sm" onclick="resetCover()">Khôi phục cover.jpg</button>
           </div>
         </div>
@@ -409,6 +805,7 @@
     </section>
   </main>
 
+  <!-- Modal Đăng nhập / Đăng ký -->
   <div class="modal-backdrop" id="authModal">
     <div class="modal">
       <button class="modal-close" onclick="closeAuth()">×</button>
@@ -433,20 +830,37 @@
   <div class="toast" id="toast"></div>
 
   <script>
+    /* Hiệu ứng hoa rơi */
+    (function initPetals() {
+      const layer = document.getElementById('petalsLayer');
+      if (!layer) return;
+      const icons = ['🌸', '✨', '💖', '✿', '⭐'];
+      for (let i = 0; i < 16; i++) {
+        const p = document.createElement('span');
+        p.className = 'petal';
+        p.textContent = icons[Math.floor(Math.random() * icons.length)];
+        p.style.left = Math.random() * 100 + 'vw';
+        p.style.fontSize = (0.85 + Math.random() * 0.75) + 'rem';
+        p.style.animationDuration = (9 + Math.random() * 10) + 's';
+        p.style.animationDelay = (-Math.random() * 15) + 's';
+        layer.appendChild(p);
+      }
+    })();
+
     (function initInteractiveTitle() {
       const el = document.getElementById('interactiveTitle');
       if (!el) return;
+      const chars = [...el.textContent.trim()];
       let idx = 0;
-      el.innerHTML = [...el.textContent.trim()].map(ch => {
+      el.innerHTML = chars.map(ch => {
         if (ch === ' ') return ' ';
         const isEmoji = /[^\p{L}\p{N}]/u.test(ch);
-        return `<span class="char ${isEmoji ? 'emoji-char' : ''}" style="--i:${idx++}">${ch}</span>`;
+        return `<span class="${isEmoji ? 'char emoji-char' : 'char'}" style="--i:${idx++}">${ch}</span>`;
       }).join('');
       el.querySelectorAll('.char').forEach(span => {
-        span.addEventListener('pointerenter', e => spawnSparks(e.clientX, e.clientY));
-        span.addEventListener('pointerdown', e => {
-          span.classList.add('pop');
-          spawnSparks(e.clientX, e.clientY);
+        span.addEventListener('pointerenter', (e) => spawnSparks(e.clientX, e.clientY));
+        span.addEventListener('pointerdown', (e) => {
+          span.classList.add('pop'); spawnSparks(e.clientX, e.clientY);
           setTimeout(() => span.classList.remove('pop'), 380);
         });
       });
@@ -456,42 +870,44 @@
       const icons = ['✨', '🌸', '💖', '⭐', '🐍'];
       for (let i = 0; i < 6; i++) {
         const s = document.createElement('span');
-        s.className = 'spark';
-        s.textContent = icons[Math.floor(Math.random() * icons.length)];
+        s.className = 'spark'; s.textContent = icons[Math.floor(Math.random() * icons.length)];
         const angle = (Math.PI * 2 * i) / 6 + Math.random() * 0.4;
         const dist = 36 + Math.random() * 44;
         s.style.left = x + 'px'; s.style.top = y + 'px';
         s.style.setProperty('--dx', Math.cos(angle) * dist + 'px');
         s.style.setProperty('--dy', Math.sin(angle) * dist - 14 + 'px');
-        document.body.appendChild(s);
-        setTimeout(() => s.remove(), 860);
+        document.body.appendChild(s); setTimeout(() => s.remove(), 860);
       }
     }
-    document.addEventListener('pointerdown', e => {
-      if (e.target.closest('.btn, .hero-title, .brand, .live-badge')) spawnSparks(e.clientX, e.clientY);
-    });
 
-    const defaultUsers = [{ username: 'admin', password: 'hanakoishi111@', name: 'Trạm Trưởng Admin', role: 'admin', banned: false }];
-    const defaultProfile = {
-      today: 'Hôm nay Hana có lịch giao lưu cùng Làng Ngọng lúc 16h00 – 20h00 (trừ Thứ 2).',
-      bio: 'Nhân vật/streamer đồng hành cùng cộng đồng Làng Ngọng với phong cách vui nhộn, gần gũi và các buổi trò chuyện, chơi game hằng ngày.'
-    };
-    const defaultStatuses = [
-      { id: 1, mood: '📅 Sắp lên sóng', text: 'Khởi động bảng trạng thái hôm nay của Hanakoishi!', author: 'Trạm Trưởng Admin', date: '01/01/2027', status: 'approved' }
+    const defaultUsers = [
+      { username: 'admin', password: 'hanakoishi111@', name: 'Trạm Trưởng Admin', role: 'admin', banned: false }
     ];
-    const defaultVideo = { embedId: 'hlB2CPMy7XM', title: 'Clip tiêu biểu của Hanakoishi' };
+    const DEFAULT_TICKER = '🐍 Chúc mừng "lăm" mới cùng Làng Ngọng Hanakoishi! • 🔴 Lịch live: 16h00 - 20h00 mỗi ngày (trừ Thứ 2) •';
 
-    const getUsers = () => JSON.parse(localStorage.getItem('ln5_users')) || defaultUsers;
-    const saveUsers = v => localStorage.setItem('ln5_users', JSON.stringify(v));
-    const getProfile = () => JSON.parse(localStorage.getItem('ln5_profile')) || defaultProfile;
-    const saveProfile = v => localStorage.setItem('ln5_profile', JSON.stringify(v));
-    const getStatuses = () => JSON.parse(localStorage.getItem('ln5_statuses')) || defaultStatuses;
-    const saveStatuses = v => localStorage.setItem('ln5_statuses', JSON.stringify(v));
-    const getVideo = () => JSON.parse(localStorage.getItem('ln5_video')) || defaultVideo;
-    const saveVideo = v => localStorage.setItem('ln5_video', JSON.stringify(v));
-    const getUser = () => JSON.parse(localStorage.getItem('ln5_user'));
-    const setUser = v => v ? localStorage.setItem('ln5_user', JSON.stringify(v)) : localStorage.removeItem('ln5_user');
-    const getView = () => localStorage.getItem('ln5_view') || 'fan';
+    const POSTS_KEY = 'ln6_posts';
+    const GA_KEY = 'ln6_giveaways';
+    const LOG_KEY = 'ln6_logs';
+    const TICKER_KEY = 'ln6_ticker';
+
+    localStorage.removeItem('ln4_posts');
+    localStorage.removeItem('ln5_posts');
+
+    const getUsers = () => JSON.parse(localStorage.getItem('ln4_users')) || defaultUsers;
+    const saveUsers = (v) => localStorage.setItem('ln4_users', JSON.stringify(v));
+    const getPosts = () => { try { const r = JSON.parse(localStorage.getItem(POSTS_KEY)); return Array.isArray(r) ? r : []; } catch { return []; } };
+    const savePosts = (v) => localStorage.setItem(POSTS_KEY, JSON.stringify(v));
+    const getGiveaways = () => { try { const r = JSON.parse(localStorage.getItem(GA_KEY)); return Array.isArray(r) ? r : []; } catch { return []; } };
+    const saveGiveaways = (v) => localStorage.setItem(GA_KEY, JSON.stringify(v));
+    const getLogs = () => { try { const r = JSON.parse(localStorage.getItem(LOG_KEY)); return Array.isArray(r) ? r : []; } catch { return []; } };
+    const addLog = (msg) => {
+      const logs = getLogs();
+      logs.unshift({ msg, time: new Date().toLocaleString('vi-VN') });
+      localStorage.setItem(LOG_KEY, JSON.stringify(logs.slice(0, 15)));
+    };
+    const getUser = () => JSON.parse(localStorage.getItem('ln4_user'));
+    const setUser = (v) => v ? localStorage.setItem('ln4_user', JSON.stringify(v)) : localStorage.removeItem('ln4_user');
+    const getView = () => localStorage.getItem('ln4_view') || 'fan';
 
     function toast(msg) {
       const el = document.getElementById('toast');
@@ -500,13 +916,12 @@
     }
 
     const phrases = [
-      'Hồ sơ nhân vật Hanakoishi — Trạm Làng Ngọng 🐍',
+      'Ngôi nhà chung của fan Hanakoishi — Chúc mừng "lăm" mới! 🐍',
       'Lịch live: 16h00 - 20h00 mỗi ngày (trừ Thứ 2) 🔴'
     ];
     let pIdx = 0, cIdx = 0, deleting = false;
     function typeLoop() {
-      const el = document.getElementById('typewriter');
-      if (!el) return;
+      const el = document.getElementById('typewriter'); if (!el) return;
       const cur = phrases[pIdx];
       el.textContent = deleting ? cur.slice(0, --cIdx) : cur.slice(0, ++cIdx);
       if (!deleting && cIdx === cur.length) { deleting = true; setTimeout(typeLoop, 1800); return; }
@@ -515,132 +930,182 @@
     }
     typeLoop();
 
-    function extractYT(url) {
-      const m = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
-      return m ? m[1] : null;
-    }
-
     function setView(view) {
       const u = getUser();
-      if (view === 'admin' && (!u || u.role !== 'admin' || u.banned)) {
+      if (view === 'admin' && (!u || u.role !== 'admin')) {
         openAuth('login'); toast('Đăng nhập tài khoản Admin để vào trang quản trị.'); return;
       }
-      localStorage.setItem('ln5_view', view);
+      localStorage.setItem('ln4_view', view);
       renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function switchHomeSection(sec) {
+      document.querySelectorAll('.quick-btn').forEach(b => b.classList.toggle('active', b.dataset.home === sec));
+      ['notice', 'article', 'game', 'giveaway'].forEach(s => {
+        const el = document.getElementById('homeSec-' + s);
+        if (el) el.style.display = s === sec ? 'block' : 'none';
+      });
     }
 
     function switchAdminTab(tab) {
       document.querySelectorAll('.admin-tab').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
-      ['mod', 'profile', 'members', 'media'].forEach(t => {
-        document.getElementById('adminTab-' + t).style.display = t === tab ? 'block' : 'none';
+      ['overview', 'publish', 'manage', 'giveaway', 'members', 'settings'].forEach(t => {
+        const el = document.getElementById('adminTab-' + t);
+        if (el) el.style.display = t === tab ? 'block' : 'none';
       });
     }
 
     function renderAll() {
       const u = getUser();
       const isAdmin = !!(u && u.role === 'admin' && !u.banned);
-      const view = isAdmin && getView() === 'admin' ? 'admin' : 'fan';
+      let view = getView();
+      if (view === 'admin' && !isAdmin) view = 'fan';
 
-      document.getElementById('navActions').innerHTML = u
-        ? `<span class="user-pill">👋 ${u.name}${isAdmin ? ' • ADMIN' : ''}</span>
-           ${isAdmin ? `<button class="btn btn-admin btn-sm" onclick="setView('${view === 'admin' ? 'fan' : 'admin'}')">${view === 'admin' ? '🪪 Trang Nhân vật' : '🛰️ Trang Admin'}</button>` : ''}
-           <button class="btn btn-outline btn-sm" onclick="logout()">Đăng xuất</button>`
-        : `<button class="btn btn-admin btn-sm" onclick="openAuth('login')">🛰️ Trang Admin</button>
-           <button class="btn btn-outline btn-sm" onclick="openAuth('login')">Đăng nhập</button>
-           <button class="btn btn-primary btn-sm" onclick="openAuth('register')">Đăng ký</button>`;
+      const nav = document.getElementById('navActions');
+      const commonLinks = `
+        <button class="btn ${view === 'fan' ? 'btn-primary' : 'btn-outline'} btn-sm" onclick="setView('fan')">🏠 Trang chủ</button>
+        <button class="btn ${view === 'profile' ? 'btn-profile' : 'btn-outline'} btn-sm" onclick="setView('profile')">👤 Profile</button>
+      `;
+      if (u) {
+        nav.innerHTML = `
+          ${commonLinks}
+          <span class="user-pill">👋 ${u.name}${isAdmin ? ' • ADMIN' : ''}</span>
+          ${isAdmin ? `<button class="btn btn-admin btn-sm" onclick="setView('${view === 'admin' ? 'fan' : 'admin'}')">${view === 'admin' ? 'Thoát Admin' : '🛰️ Trang Admin'}</button>` : ''}
+          <button class="btn btn-outline btn-sm" onclick="logout()">Đăng xuất</button>
+        `;
+      } else {
+        nav.innerHTML = `
+          ${commonLinks}
+          <button class="btn btn-admin btn-sm" onclick="openAuth('login')">🛰️ Trang Admin</button>
+          <button class="btn btn-outline btn-sm" onclick="openAuth('login')">Đăng nhập</button>
+          <button class="btn btn-primary btn-sm" onclick="openAuth('register')">Đăng ký</button>
+        `;
+      }
 
       document.getElementById('fanView').style.display = view === 'fan' ? 'block' : 'none';
+      document.getElementById('profileView').style.display = view === 'profile' ? 'block' : 'none';
       document.getElementById('adminPage').classList.toggle('active', view === 'admin');
 
-      const profile = getProfile();
-      document.getElementById('todayHighlightText').textContent = profile.today;
-      document.getElementById('charBio').textContent = profile.bio;
-      document.getElementById('todayInput').value = profile.today;
-      document.getElementById('bioInput').value = profile.bio;
+      const savedCover = localStorage.getItem('ln4_cover');
+      const img = document.getElementById('heroCoverImg');
+      img.style.opacity = '1'; img.src = savedCover || 'cover.jpg';
 
-      const savedCover = localStorage.getItem('ln5_cover') || 'cover.jpg';
-      ['heroCoverImg', 'charAvatarImg'].forEach(id => {
-        const img = document.getElementById(id);
-        img.style.opacity = '1';
-        img.src = savedCover;
-      });
+      const tickerVal = localStorage.getItem(TICKER_KEY) || DEFAULT_TICKER;
+      document.getElementById('tickerText').textContent = `${tickerVal}  ${tickerVal}`;
+      document.getElementById('tickerInput').value = tickerVal;
 
-      const vid = getVideo();
-      const ytEl = document.getElementById('ytPlayer');
-      ytEl.referrerPolicy = 'strict-origin-when-cross-origin';
-      ytEl.src = `https://www.youtube-nocookie.com/embed/${vid.embedId}?rel=0`;
-      document.getElementById('ytTitle').textContent = vid.title;
-      document.getElementById('ytWatchLink').href = `https://www.youtube.com/watch?v=${vid.embedId}`;
+      document.getElementById('gameBest').textContent = localStorage.getItem('ln6_game_best') || '0';
 
-      renderStatuses();
+      renderPosts();
+      renderGiveaways();
       renderMembers();
+      renderAdminOverview();
     }
 
-    function renderStatuses() {
+    function renderPosts() {
       const u = getUser();
       const isAdmin = !!(u && u.role === 'admin' && !u.banned);
-      const list = getStatuses();
-      const approved = list.filter(s => s.status === 'approved');
-      const pending = list.filter(s => s.status === 'pending');
+      const sortPinned = (a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0) || b.id - a.id;
+      const notices = getPosts().filter(p => p.type === 'notice').sort(sortPinned);
+      const articles = getPosts().filter(p => p.type === 'article').sort(sortPinned);
 
-      document.getElementById('pendingCount').textContent = pending.length;
-      document.getElementById('approvedStatuses').innerHTML = approved.length
-        ? approved.map(s => `
-            <div class="status-item">
-              <div class="status-meta">
-                <span><span class="mood-pill">${s.mood}</span> • <strong>${s.author}</strong> • ${s.date}</span>
-                ${isAdmin ? `<button class="btn btn-danger btn-sm" onclick="removeStatus(${s.id})">Xóa</button>` : ''}
-              </div>
-              <div style="font-size:0.94rem;">${s.text}</div>
-            </div>
-          `).join('')
-        : '<div class="empty">Chưa có trạng thái nào được duyệt.</div>';
+      const renderList = (arr, emptyMsg) => arr.length ? arr.map(p => `
+        <article class="post ${p.type === 'article' ? 'article' : ''} ${p.pinned ? 'pinned' : ''}">
+          <div class="post-meta">
+            <span>
+              ${p.pinned ? '<span class="badge badge-pin">📌 Ghim</span> ' : ''}
+              <span class="badge ${p.type === 'article' ? 'badge-article' : 'badge-notice'}">${p.type === 'article' ? '📝 Bài viết' : '📢 Thông báo'}</span>
+              • ${p.author} • ${p.date}
+            </span>
+            ${isAdmin ? `<button class="btn btn-danger btn-sm" onclick="removePost(${p.id})">Xóa</button>` : ''}
+          </div>
+          <h3 style="font-size:1.03rem; margin-bottom:4px;">${p.title}</h3>
+          <p style="font-size:0.92rem; white-space:pre-line;">${p.content}</p>
+        </article>
+      `).join('') : `<div class="empty">${emptyMsg}</div>`;
 
-      document.getElementById('pendingStatuses').innerHTML = pending.length
-        ? pending.map(s => `
-            <div class="status-item pending">
-              <div class="status-meta">
-                <span><span class="mood-pill">${s.mood}</span> • <strong>${s.author}</strong> • ${s.date}</span>
-                <div style="display:flex;gap:6px;">
-                  <button class="btn btn-success btn-sm" onclick="approveStatus(${s.id})">✅ Duyệt</button>
-                  <button class="btn btn-danger btn-sm" onclick="removeStatus(${s.id})">❌ Từ chối</button>
-                </div>
-              </div>
-              <div style="font-size:0.92rem;">${s.text}</div>
-            </div>
-          `).join('')
-        : '<div class="empty">Không có trạng thái nào chờ duyệt.</div>';
+      document.getElementById('noticeList').innerHTML = renderList(notices, 'Chưa có thông báo nào từ Admin.');
+      document.getElementById('articleList').innerHTML = renderList(articles, 'Chưa có bài viết nào từ Admin.');
+
+      const all = getPosts().sort(sortPinned);
+      const tbody = document.getElementById('managePostsBody');
+      tbody.innerHTML = all.length ? all.map(p => `
+        <tr>
+          <td><span class="badge ${p.type === 'article' ? 'badge-article' : 'badge-notice'}">${p.type === 'article' ? 'Bài viết' : 'Thông báo'}</span></td>
+          <td>${p.pinned ? '📌 ' : ''}<strong>${p.title}</strong></td>
+          <td>${p.author}</td>
+          <td>${p.date}</td>
+          <td style="display:flex; gap:6px;">
+            <button class="btn btn-warning btn-sm" onclick="togglePin(${p.id})">${p.pinned ? 'Bỏ ghim' : 'Ghim'}</button>
+            <button class="btn btn-danger btn-sm" onclick="removePost(${p.id})">Xóa</button>
+          </td>
+        </tr>
+      `).join('') : '<tr><td colspan="5" class="empty">Chưa có bài đăng nào.</td></tr>';
     }
 
-    function approveStatus(id) { saveStatuses(getStatuses().map(s => s.id === id ? { ...s, status: 'approved' } : s)); renderAll(); toast('Đã duyệt trạng thái!'); }
-    function removeStatus(id) { saveStatuses(getStatuses().filter(s => s.id !== id)); renderAll(); toast('Đã xóa trạng thái!'); }
+    function renderGiveaways() {
+      const list = getGiveaways();
+      const me = getUser();
 
-    document.getElementById('statusForm').addEventListener('submit', e => {
-      e.preventDefault();
-      const u = getUser();
-      if (!u) { openAuth('login'); toast('Đăng nhập để gửi trạng thái!'); return; }
-      if (u.banned) { alert('Tài khoản đang bị Ban!'); return; }
-      const list = getStatuses();
-      list.unshift({
-        id: Date.now(),
-        mood: document.getElementById('statusMood').value,
-        text: document.getElementById('statusText').value.trim(),
-        author: u.name,
-        date: new Date().toLocaleDateString('vi-VN'),
-        status: 'pending'
-      });
-      saveStatuses(list); e.target.reset(); renderAll(); toast('Đã gửi trạng thái chờ Admin duyệt!');
-    });
+      const pubEl = document.getElementById('giveawayPublicList');
+      pubEl.innerHTML = list.length ? list.map(g => {
+        const joined = me && (g.entries || []).includes(me.name);
+        return `
+          <div class="ga-card">
+            <div class="ga-top">
+              <div>
+                <h3 style="font-size:1.05rem; color:#9a3412;">🎁 ${g.title}</h3>
+                <div style="font-size:0.84rem; color:#64748b;">Hạn tham gia: ${g.end} • ${(g.entries || []).length} người tham gia</div>
+              </div>
+              <span class="ga-prize">🏆 ${g.prize}</span>
+            </div>
+            ${g.desc ? `<p style="font-size:0.9rem; margin-bottom:10px;">${g.desc}</p>` : ''}
+            <button class="btn ${joined ? 'btn-success' : 'btn-donate'} btn-sm" onclick="joinGiveaway(${g.id})">
+              ${joined ? '✅ Đã tham gia' : '🎟️ Tham gia Giveaway'}
+            </button>
+            ${g.winner ? `<div class="ga-winner">🎉 Người trúng thưởng: ${g.winner}</div>` : ''}
+          </div>
+        `;
+      }).join('') : '<div class="empty">Chưa có kèo Giveaway nào đang mở.</div>';
 
-    document.getElementById('profileForm').addEventListener('submit', e => {
-      e.preventDefault();
-      saveProfile({ today: document.getElementById('todayInput').value.trim(), bio: document.getElementById('bioInput').value.trim() });
-      renderAll(); toast('Đã cập nhật hồ sơ & trạng thái hôm nay!');
-    });
+      const admEl = document.getElementById('adminGiveawayList');
+      admEl.innerHTML = list.length ? list.map(g => `
+        <div class="ga-card">
+          <div class="ga-top">
+            <div>
+              <strong>${g.title}</strong> (${g.prize})<br>
+              <small style="color:#64748b;">Hạn: ${g.end} • ${(g.entries || []).length} người tham gia: ${(g.entries || []).join(', ') || 'Chưa có'}</small>
+            </div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button class="btn btn-admin btn-sm" onclick="pickWinner(${g.id})">🎲 Quay thưởng</button>
+              <button class="btn btn-danger btn-sm" onclick="deleteGiveaway(${g.id})">Xóa</button>
+            </div>
+          </div>
+          ${g.winner ? `<div class="ga-winner">🎉 Người trúng: ${g.winner}</div>` : ''}
+        </div>
+      `).join('') : '<div class="empty">Chưa có Giveaway nào.</div>';
+    }
+
+    function renderAdminOverview() {
+      const posts = getPosts();
+      const users = getUsers();
+      document.getElementById('statNotice').textContent = posts.filter(p => p.type === 'notice').length;
+      document.getElementById('statArticle').textContent = posts.filter(p => p.type === 'article').length;
+      document.getElementById('statGiveaway').textContent = getGiveaways().length;
+      document.getElementById('statUsers').textContent = users.length;
+      document.getElementById('statBanned').textContent = users.filter(x => x.banned).length;
+
+      const logs = getLogs();
+      document.getElementById('adminLogList').innerHTML = logs.length
+        ? logs.map(l => `<div class="log-item"><span>${l.msg}</span><small style="color:#64748b; white-space:nowrap;">${l.time}</small></div>`).join('')
+        : '<div class="empty">Chưa có hoạt động nào được ghi nhận.</div>';
+    }
 
     function renderMembers() {
       const me = getUser();
-      document.getElementById('memberTableBody').innerHTML = getUsers().map(u => {
+      const users = getUsers();
+      document.getElementById('memberTableBody').innerHTML = users.map(u => {
         const isSelf = me && me.username === u.username;
         return `
           <tr>
@@ -648,58 +1113,185 @@
             <td><code>${u.username}</code></td>
             <td><span class="${u.role === 'admin' ? 'tag-admin' : 'tag-fan'}">${u.role.toUpperCase()}</span></td>
             <td>${u.banned ? '<span class="tag-ban">BỊ BAN</span>' : 'Hoạt động'}</td>
-            <td style="display:flex;gap:6px;flex-wrap:wrap;">
+            <td style="display:flex; gap:6px; flex-wrap:wrap;">
               ${!isSelf ? `
                 <button class="btn btn-outline btn-sm" onclick="toggleRole('${u.username}')">${u.role === 'admin' ? 'Hạ Fan' : 'Lên Admin'}</button>
                 <button class="btn btn-warning btn-sm" onclick="toggleBan('${u.username}')">${u.banned ? 'Gỡ Ban' : 'Ban'}</button>
                 <button class="btn btn-danger btn-sm" onclick="kickMember('${u.username}')">Kick</button>
-              ` : '<span style="color:var(--muted);font-size:0.8rem;">Hiện tại</span>'}
+              ` : '<span style="color:var(--muted);font-size:0.8rem;">Tài khoản hiện tại</span>'}
             </td>
-          </tr>`;
+          </tr>
+        `;
       }).join('');
     }
 
-    function toggleRole(username) { saveUsers(getUsers().map(u => u.username === username ? { ...u, role: u.role === 'admin' ? 'fan' : 'admin' } : u)); renderAll(); toast('Đã cập nhật quyền!'); }
-    function toggleBan(username) { saveUsers(getUsers().map(u => u.username === username ? { ...u, banned: !u.banned } : u)); renderAll(); toast('Đã cập nhật Ban!'); }
-    function kickMember(username) {
-      if (!confirm(`Kick tài khoản ${username}?`)) return;
-      saveUsers(getUsers().filter(u => u.username !== username)); renderAll(); toast(`Đã kick ${username}!`);
+    /* ===== MINI GAME LOGIC ===== */
+    let gameTimer = null, gameSpawn = null, gameScore = 0, gameTimeLeft = 20;
+    function startGame() {
+      clearInterval(gameTimer); clearInterval(gameSpawn);
+      gameScore = 0; gameTimeLeft = 20;
+      document.getElementById('gameScore').textContent = '0';
+      document.getElementById('gameTime').textContent = '20';
+      const arena = document.getElementById('gameArena');
+      arena.innerHTML = '';
+      document.getElementById('startGameBtn').textContent = '🔄 Chơi lại';
+
+      gameSpawn = setInterval(() => {
+        const item = document.createElement('span');
+        item.className = 'game-target';
+        const pool = [{ icon: '🌸', pts: 1 }, { icon: '💖', pts: 2 }, { icon: '🐍', pts: 3 }];
+        const pick = pool[Math.floor(Math.random() * pool.length)];
+        item.textContent = pick.icon;
+        item.style.left = (8 + Math.random() * 82) + '%';
+        item.style.top = (10 + Math.random() * 72) + '%';
+        item.onclick = (e) => {
+          gameScore += pick.pts;
+          document.getElementById('gameScore').textContent = gameScore;
+          spawnSparks(e.clientX, e.clientY);
+          item.remove();
+        };
+        arena.appendChild(item);
+        setTimeout(() => item.remove(), 1300);
+      }, 650);
+
+      gameTimer = setInterval(() => {
+        gameTimeLeft--;
+        document.getElementById('gameTime').textContent = gameTimeLeft;
+        if (gameTimeLeft <= 0) {
+          clearInterval(gameTimer); clearInterval(gameSpawn);
+          const best = Number(localStorage.getItem('ln6_game_best') || 0);
+          if (gameScore > best) localStorage.setItem('ln6_game_best', gameScore);
+          document.getElementById('gameBest').textContent = Math.max(best, gameScore);
+          arena.innerHTML = `<div style="color:#fde047; text-align:center; padding-top:115px; font-weight:900; font-size:1.25rem;">🎉 Hết giờ! Bạn đạt ${gameScore} điểm!</div>`;
+        }
+      }, 1000);
     }
 
-    document.getElementById('addMemberForm').addEventListener('submit', e => {
+    /* ===== ACTIONS ===== */
+    function togglePin(id) {
+      savePosts(getPosts().map(p => p.id === id ? { ...p, pinned: !p.pinned } : p));
+      addLog('Cập nhật trạng thái ghim bài viết'); renderAll(); toast('Đã cập nhật ghim!');
+    }
+    function removePost(id) {
+      savePosts(getPosts().filter(p => p.id !== id));
+      addLog('Xóa 1 bài đăng'); renderAll(); toast('Đã xóa bài!');
+    }
+    function clearAllPosts() {
+      if (!confirm('Xóa toàn bộ bài đăng?')) return;
+      savePosts([]); addLog('Xóa toàn bộ bài đăng'); renderAll(); toast('Đã xóa sạch bài đăng!');
+    }
+
+    function joinGiveaway(id) {
+      const me = getUser();
+      if (!me) { openAuth('login'); toast('Hãy đăng nhập để tham gia Giveaway!'); return; }
+      const list = getGiveaways().map(g => {
+        if (g.id !== id) return g;
+        const entries = g.entries || [];
+        if (entries.includes(me.name)) return g;
+        return { ...g, entries: [...entries, me.name] };
+      });
+      saveGiveaways(list); renderAll(); toast('Đã tham gia Giveaway thành công!');
+    }
+    function pickWinner(id) {
+      const list = getGiveaways().map(g => {
+        if (g.id !== id) return g;
+        const entries = g.entries || [];
+        if (!entries.length) { toast('Chưa có ai tham gia để quay thưởng!'); return g; }
+        const winner = entries[Math.floor(Math.random() * entries.length)];
+        addLog(`Quay thưởng Giveaway "${g.title}" → ${winner}`);
+        toast(`Chúc mừng ${winner} trúng thưởng!`);
+        return { ...g, winner };
+      });
+      saveGiveaways(list); renderAll();
+    }
+    function deleteGiveaway(id) {
+      saveGiveaways(getGiveaways().filter(g => g.id !== id));
+      addLog('Xóa 1 kèo Giveaway'); renderAll(); toast('Đã xóa Giveaway!');
+    }
+
+    function toggleRole(username) {
+      saveUsers(getUsers().map(u => u.username === username ? { ...u, role: u.role === 'admin' ? 'fan' : 'admin' } : u));
+      addLog(`Đổi quyền tài khoản ${username}`); renderAll(); toast('Đã cập nhật quyền!');
+    }
+    function toggleBan(username) {
+      saveUsers(getUsers().map(u => u.username === username ? { ...u, banned: !u.banned } : u));
+      addLog(`Thay đổi trạng thái Ban của ${username}`); renderAll(); toast('Đã cập nhật Ban!');
+    }
+    function kickMember(username) {
+      if (!confirm(`Kick (xóa) tài khoản ${username}?`)) return;
+      saveUsers(getUsers().filter(u => u.username !== username));
+      addLog(`Kick tài khoản ${username}`); renderAll(); toast(`Đã kick ${username}!`);
+    }
+
+    function saveTickerSetting() {
+      const val = document.getElementById('tickerInput').value.trim();
+      if (!val) return;
+      localStorage.setItem(TICKER_KEY, val);
+      addLog('Cập nhật dòng chữ chạy (Ticker)');
+      renderAll(); toast('Đã lưu chữ chạy!');
+    }
+
+    document.getElementById('adminPostForm').addEventListener('submit', (e) => {
       e.preventDefault();
+      const u = getUser(); if (!u || u.role !== 'admin' || u.banned) return;
+      const posts = getPosts();
+      const title = document.getElementById('adminPostTitle').value.trim();
+      const type = document.getElementById('adminPostType').value;
+      posts.unshift({
+        id: Date.now(),
+        type,
+        pinned: document.getElementById('adminPostPin').checked,
+        title,
+        content: document.getElementById('adminPostContent').value.trim(),
+        author: u.name,
+        date: new Date().toLocaleDateString('vi-VN')
+      });
+      savePosts(posts);
+      addLog(`Đăng ${type === 'notice' ? 'Thông báo' : 'Bài viết'}: "${title}"`);
+      e.target.reset(); renderAll(); toast('Đã đăng bài!');
+    });
+
+    document.getElementById('addGiveawayForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const title = document.getElementById('gaTitle').value.trim();
+      const list = getGiveaways();
+      list.unshift({
+        id: Date.now(),
+        title,
+        prize: document.getElementById('gaPrize').value.trim(),
+        end: document.getElementById('gaEnd').value.trim(),
+        desc: document.getElementById('gaDesc').value.trim(),
+        entries: [],
+        winner: ''
+      });
+      saveGiveaways(list);
+      addLog(`Tạo Giveaway: "${title}"`);
+      e.target.reset(); renderAll(); toast('Đã mở Giveaway!');
+    });
+
+    document.getElementById('addMemberForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('newMemName').value.trim();
       const username = document.getElementById('newMemUser').value.trim();
+      const password = document.getElementById('newMemPass').value;
+      const role = document.getElementById('newMemRole').value;
       const users = getUsers();
       if (users.some(x => x.username === username)) return alert('Tên đăng nhập đã tồn tại!');
-      users.push({
-        name: document.getElementById('newMemName').value.trim(),
-        username,
-        password: document.getElementById('newMemPass').value,
-        role: document.getElementById('newMemRole').value,
-        banned: false
-      });
-      saveUsers(users); e.target.reset(); renderAll(); toast('Đã thêm thành viên!');
+      users.push({ name, username, password, role, banned: false });
+      saveUsers(users); addLog(`Thêm tài khoản ${username} (${role})`);
+      e.target.reset(); renderAll(); toast(`Đã thêm ${username}!`);
     });
 
-    document.getElementById('videoForm').addEventListener('submit', e => {
-      e.preventDefault();
-      const id = extractYT(document.getElementById('videoUrl').value.trim());
-      if (!id) return alert('Link YouTube không hợp lệ!');
-      saveVideo({ embedId: id, title: document.getElementById('videoTitle').value.trim() });
-      e.target.reset(); renderAll(); toast('Đã cập nhật video!');
-    });
-
-    document.getElementById('coverUpload').addEventListener('change', e => {
-      const file = e.target.files[0];
-      if (!file) return;
+    document.getElementById('coverUpload').addEventListener('change', (e) => {
+      const file = e.target.files[0]; if (!file) return;
       const reader = new FileReader();
       reader.onload = () => {
-        try { localStorage.setItem('ln5_cover', reader.result); renderAll(); toast('Đã cập nhật ảnh!'); }
+        try { localStorage.setItem('ln4_cover', reader.result); addLog('Cập nhật ảnh bìa'); renderAll(); toast('Đã cập nhật ảnh bìa!'); }
         catch { alert('Ảnh hơi nặng cho localStorage, hãy dùng file cover.jpg.'); }
       };
       reader.readAsDataURL(file);
     });
-    function resetCover() { localStorage.removeItem('ln5_cover'); renderAll(); toast('Đã khôi phục cover.jpg'); }
+    function resetCover() { localStorage.removeItem('ln4_cover'); addLog('Khôi phục cover.jpg'); renderAll(); toast('Đã khôi phục cover.jpg'); }
 
     function openAuth(mode) { document.getElementById('authModal').classList.add('open'); switchAuthTab(mode); }
     function closeAuth() { document.getElementById('authModal').classList.remove('open'); }
@@ -710,27 +1302,31 @@
       document.getElementById('loginForm').style.display = isLogin ? 'block' : 'none';
       document.getElementById('registerForm').style.display = isLogin ? 'none' : 'block';
     }
-    function logout() { setUser(null); localStorage.setItem('ln5_view', 'fan'); renderAll(); toast('Đã đăng xuất.'); }
+    function logout() { setUser(null); localStorage.setItem('ln4_view', 'fan'); renderAll(); toast('Đã đăng xuất.'); }
 
-    document.getElementById('loginForm').addEventListener('submit', e => {
+    document.getElementById('loginForm').addEventListener('submit', (e) => {
       e.preventDefault();
       const u = document.getElementById('loginUser').value.trim();
       const p = document.getElementById('loginPass').value;
       const found = getUsers().find(x => x.username === u && x.password === p);
       if (!found) return alert('Sai tài khoản hoặc mật khẩu!');
-      if (found.banned) return alert('Tài khoản đang bị Ban!');
+      if (found.banned) return alert('Tài khoản này đã bị Ban khỏi Làng Ngọng!');
       setUser(found);
-      if (found.role === 'admin') localStorage.setItem('ln5_view', 'admin');
+      if (found.role === 'admin') localStorage.setItem('ln4_view', 'admin');
       closeAuth(); renderAll(); toast(`Xin chào ${found.name}!`);
     });
 
-    document.getElementById('registerForm').addEventListener('submit', e => {
+    document.getElementById('registerForm').addEventListener('submit', (e) => {
       e.preventDefault();
+      const name = document.getElementById('regName').value.trim();
       const username = document.getElementById('regUser').value.trim();
+      const password = document.getElementById('regPass').value;
       const users = getUsers();
       if (users.some(x => x.username === username)) return alert('Tên đăng nhập đã tồn tại!');
-      const newUser = { username, password: document.getElementById('regPass').value, name: document.getElementById('regName').value.trim(), role: 'fan', banned: false };
-      users.push(newUser); saveUsers(users); setUser(newUser); closeAuth(); renderAll(); toast('Đăng ký thành công!');
+      const newUser = { username, password, name, role: 'fan', banned: false };
+      users.push(newUser); saveUsers(users); setUser(newUser);
+      addLog(`Thành viên mới đăng ký: ${username}`);
+      closeAuth(); renderAll(); toast('Đăng ký thành công!');
     });
 
     renderAll();
